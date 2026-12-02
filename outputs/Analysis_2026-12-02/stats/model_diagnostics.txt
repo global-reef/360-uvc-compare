@@ -1,0 +1,480 @@
+# A tibble: 21 × 4
+   model                 convergence positive_hessian singular
+   <chr>                       <int> <lgl>            <lgl>   
+ 1 abundance                       0 TRUE             FALSE   
+ 2 damsel                          0 TRUE             FALSE   
+ 3 taxon                           0 TRUE             FALSE   
+ 4 abundance_pois                  0 TRUE             FALSE   
+ 5 abundance_nb1                   0 TRUE             FALSE   
+ 6 damsel_pois                     0 TRUE             FALSE   
+ 7 damsel_nb1                      0 TRUE             FALSE   
+ 8 damsel_nosite                   0 TRUE             FALSE   
+ 9 damsel_zi                       0 TRUE             FALSE   
+10 damsel_disp                     0 TRUE             FALSE   
+11 damsel_zidisp                   0 TRUE             FALSE   
+12 taxon_pois                      0 TRUE             FALSE   
+13 taxon_nb1                       0 TRUE             FALSE   
+14 taxon_disp_group                0 FALSE            FALSE   
+15 taxon_disp_method               0 TRUE             FALSE   
+16 taxon_disp_both                 0 FALSE            FALSE   
+17 abundance_rep                   0 TRUE             FALSE   
+18 abundance_no_fusilier           0 TRUE             FALSE   
+19 abundance_complete              0 TRUE             FALSE   
+20 damsel_rep                      0 TRUE             FALSE   
+21 taxon_estimable                 0 TRUE             FALSE   
+
+ abundance 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.57053, p-value = 0.216
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.093897, p-value = 0.0588
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 1.4414, p-value = 0.362
+alternative hypothesis: two.sided
+
+
+ damsel 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 2.1415, p-value = 0.04
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.12063, p-value = 0.007936
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 166.67, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+ taxon 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.31105, p-value = 0.084
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.043898, p-value = 9.331e-06
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 0.99745, p-value = 0.798
+alternative hypothesis: two.sided
+
+
+ abundance_pois 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.4063, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.36416, p-value < 2.2e-16
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 4.2735, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+ abundance_nb1 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.5445, p-value = 0.002
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.19655, p-value = 3.892e-07
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 0.63558, p-value = 0.146
+alternative hypothesis: two.sided
+
+
+ damsel_pois 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.6753, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.40143, p-value < 2.2e-16
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = Inf, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+ damsel_nb1 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 2.6757, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.17576, p-value = 1.596e-05
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 0.90662, p-value = 1
+alternative hypothesis: two.sided
+
+
+ damsel_nosite 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 2.156, p-value = 0.04
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.11398, p-value = 0.01435
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 130.43, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+ damsel_zi 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 2.4206, p-value = 0.016
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.10532, p-value = 0.02955
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 1.005, p-value = 1
+alternative hypothesis: two.sided
+
+
+ damsel_disp 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.702, p-value = 0.138
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.10067, p-value = 0.0425
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 41.667, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+ damsel_zidisp 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.3442, p-value = 0.376
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.074159, p-value = 0.2469
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 1.1207, p-value = 0.986
+alternative hypothesis: two.sided
+
+
+ taxon_pois 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.0714, p-value = 0.004
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.050465, p-value = 1.801e-07
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 1.0481, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+ taxon_nb1 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.1424, p-value = 0.028
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.048802, p-value = 5.155e-07
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 0.97519, p-value = 0.006
+alternative hypothesis: two.sided
+
+
+ taxon_disp_method 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.14503, p-value = 0.002
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.043939, p-value = 4.273e-05
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 0.99809, p-value = 0.868
+alternative hypothesis: two.sided
+
+
+ abundance_rep 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.92068, p-value = 0.948
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.11535, p-value = 0.00976
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 1.466, p-value = 0.308
+alternative hypothesis: two.sided
+
+
+ abundance_no_fusilier 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.69783, p-value = 0.502
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.065765, p-value = 0.3526
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 2.7174, p-value = 0.002
+alternative hypothesis: two.sided
+
+
+ abundance_complete 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.54242, p-value = 0.302
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.090188, p-value = 0.09862
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 1.4959, p-value = 0.29
+alternative hypothesis: two.sided
+
+
+ damsel_rep 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 2.1702, p-value = 0.042
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.1325, p-value = 0.002532
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 120, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+ taxon_estimable 
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.32412, p-value = 0.102
+alternative hypothesis: two.sided
+
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.048327, p-value = 4.48e-06
+alternative hypothesis: two-sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 0.99519, p-value = 0.694
+alternative hypothesis: two.sided
+

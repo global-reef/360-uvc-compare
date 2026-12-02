@@ -1,0 +1,19 @@
+site,depth_m,n_surveys,n_uvc,n_video,n_observations
+Aow Mao,5,2,4,6,10
+Aow Mao,10,2,4,6,10
+Aow Mao,15,2,4,6,10
+Chalok,5,5,10,15,25
+Chalok,10,4,8,12,20
+Shark Island,10,1,2,3,5
+Shark Island,15,1,2,3,5
+South West,15,1,2,3,5
+South West,20,3,6,9,15
+Tanote,5,1,2,3,5
+Tanote,10,1,2,3,5
+Twins,5,1,2,3,5
+Twins,10,1,2,3,5
+Twins,15,1,2,3,5
+White Rock,5,1,2,3,5
+White Rock,10,5,10,15,25
+White Rock,15,7,14,21,35
+White Rock,20,1,2,3,5
