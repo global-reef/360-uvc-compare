@@ -1,42 +1,88 @@
-# A tibble: 21 × 4
-   model                 convergence positive_hessian singular
-   <chr>                       <int> <lgl>            <lgl>   
- 1 abundance                       0 TRUE             FALSE   
- 2 damsel                          0 TRUE             FALSE   
- 3 taxon                           0 TRUE             FALSE   
- 4 abundance_pois                  0 TRUE             FALSE   
- 5 abundance_nb1                   0 TRUE             FALSE   
- 6 damsel_pois                     0 TRUE             FALSE   
- 7 damsel_nb1                      0 TRUE             FALSE   
- 8 damsel_nosite                   0 TRUE             FALSE   
- 9 damsel_zi                       0 TRUE             FALSE   
-10 damsel_disp                     0 TRUE             FALSE   
-11 damsel_zidisp                   0 TRUE             FALSE   
-12 taxon_pois                      0 TRUE             FALSE   
-13 taxon_nb1                       0 TRUE             FALSE   
-14 taxon_disp_group                0 FALSE            FALSE   
-15 taxon_disp_method               0 TRUE             FALSE   
-16 taxon_disp_both                 0 FALSE            FALSE   
-17 abundance_rep                   0 TRUE             FALSE   
-18 abundance_no_fusilier           0 TRUE             FALSE   
-19 abundance_complete              0 TRUE             FALSE   
-20 damsel_rep                      0 TRUE             FALSE   
-21 taxon_estimable                 0 TRUE             FALSE   
 
- abundance 
+### CONVERGENCE AND SINGULARITY ###
+# A tibble: 23 × 5
+   model                    AIC convergence positive_hessian singular
+   <chr>                  <dbl>       <int> <lgl>            <lgl>   
+ 1 abundance              1922.           0 TRUE             FALSE   
+ 2 damsel                 2620.           0 TRUE             FALSE   
+ 3 taxon                  8013.           0 TRUE             FALSE   
+ 4 abundance_pois         7640.           0 TRUE             FALSE   
+ 5 abundance_nb1          2014.           0 TRUE             FALSE   
+ 6 damsel_pois           41966.           0 TRUE             FALSE   
+ 7 damsel_nb1             2753.           0 TRUE             FALSE   
+ 8 damsel_nb2             2643.           0 TRUE             FALSE   
+ 9 damsel_nosite          2641.           0 TRUE             FALSE   
+10 damsel_zi              2629.           0 TRUE             FALSE   
+11 damsel_disp            2639.           0 TRUE             FALSE   
+12 damsel_zidisp          2620.           0 TRUE             FALSE   
+13 taxon_pois            10872.           0 TRUE             FALSE   
+14 taxon_nb1              9043.           0 TRUE             FALSE   
+15 taxon_nb2              8399.           0 TRUE             FALSE   
+16 taxon_estimable        8156.           0 TRUE             FALSE   
+17 taxon_disp_group         NA            0 FALSE            FALSE   
+18 taxon_disp_method      8126.           0 TRUE             FALSE   
+19 taxon_disp_both          NA            0 FALSE            FALSE   
+20 abundance_rep          1921.           0 TRUE             FALSE   
+21 abundance_no_fusilier  1566.           0 TRUE             FALSE   
+22 abundance_complete     1765.           0 TRUE             FALSE   
+23 damsel_rep             2617.           0 TRUE             FALSE   
 
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+### PRIMARY MODEL COLLINEARITY ###
 
-data:  simulationOutput
-dispersion = 0.57053, p-value = 0.216
-alternative hypothesis: two.sided
+--- abundance ---
+# Check for Multicollinearity
 
+Low Correlation
+
+         Term  VIF   VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+       method 1.00 [1.00, 1.02]     1.00      1.00     [0.98, 1.00]
+      depth_m 1.13 [1.03, 1.23]     1.06      0.89     [0.81, 0.97]
+ visibility_m 1.13 [1.03, 1.23]     1.06      0.89     [0.82, 0.97]
+
+--- damsel ---
+# Check for Multicollinearity
+
+* conditional component:
+
+Low Correlation
+
+         Term  VIF   VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+       method 1.00 [1.00, 1.02]     1.00      1.00     [0.98, 1.00]
+      depth_m 1.17 [1.06, 1.29]     1.08      0.85     [0.77, 0.95]
+ visibility_m 1.18 [1.06, 1.30]     1.08      0.85     [0.77, 0.95]
+
+--- taxon ---
+# Check for Multicollinearity
+
+Low Correlation
+
+         Term  VIF       VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+   fish_group 4.45 [  4.16,   4.61]     1.06      0.22     [0.22, 0.24]
+      depth_m 1.05 [  1.01,   1.04]     1.02      0.96     [0.96, 0.99]
+ visibility_m 1.05 [  1.01,   1.04]     1.02      0.95     [0.96, 0.99]
+
+High Correlation
+
+              Term    VIF       VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+            method 116.57 [108.29, 120.41]     2.21  8.58e-03     [0.01, 0.01]
+ method:fish_group 479.33 [451.30, 501.47]    21.89  2.09e-03     [0.00, 0.00]
+
+### SIMULATED RESIDUAL DIAGNOSTICS ###
+
+--- abundance ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.093897, p-value = 0.0588
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.57053, p-value = 0.216
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -47,68 +93,68 @@ ratioObsSim = 1.4414, p-value = 0.362
 alternative hypothesis: two.sided
 
 
- damsel 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 2.1415, p-value = 0.04
-alternative hypothesis: two.sided
-
+--- damsel ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
-D = 0.12063, p-value = 0.007936
+D = 0.075367, p-value = 0.2306
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.2712, p-value = 0.414
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
 	fitted model
 
 data:  simulationOutput
-ratioObsSim = 166.67, p-value < 2.2e-16
+ratioObsSim = 1.1228, p-value = 0.988
 alternative hypothesis: two.sided
 
 
- taxon 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 0.31105, p-value = 0.084
-alternative hypothesis: two.sided
-
+--- taxon ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
-D = 0.043898, p-value = 9.331e-06
+D = 0.043488, p-value = 5.324e-05
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.28126, p-value = 0.624
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
 	fitted model
 
 data:  simulationOutput
-ratioObsSim = 0.99745, p-value = 0.798
+ratioObsSim = 1.0179, p-value = 0.124
 alternative hypothesis: two.sided
 
 
- abundance_pois 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 1.4063, p-value < 2.2e-16
-alternative hypothesis: two.sided
-
+--- abundance_pois ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.36416, p-value < 2.2e-16
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.4063, p-value < 2.2e-16
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -119,20 +165,20 @@ ratioObsSim = 4.2735, p-value < 2.2e-16
 alternative hypothesis: two.sided
 
 
- abundance_nb1 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 1.5445, p-value = 0.002
-alternative hypothesis: two.sided
-
+--- abundance_nb1 ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.19655, p-value = 3.892e-07
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.5445, p-value = 0.002
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -143,20 +189,20 @@ ratioObsSim = 0.63558, p-value = 0.146
 alternative hypothesis: two.sided
 
 
- damsel_pois 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 1.6753, p-value < 2.2e-16
-alternative hypothesis: two.sided
-
+--- damsel_pois ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.40143, p-value < 2.2e-16
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.6753, p-value < 2.2e-16
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -167,20 +213,20 @@ ratioObsSim = Inf, p-value < 2.2e-16
 alternative hypothesis: two.sided
 
 
- damsel_nb1 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 2.6757, p-value < 2.2e-16
-alternative hypothesis: two.sided
-
+--- damsel_nb1 ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.17576, p-value = 1.596e-05
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 2.6757, p-value < 2.2e-16
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -191,20 +237,44 @@ ratioObsSim = 0.90662, p-value = 1
 alternative hypothesis: two.sided
 
 
- damsel_nosite 
+--- damsel_nb2 ---
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.12063, p-value = 0.007936
+alternative hypothesis: two-sided
+
 
 	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
 
 data:  simulationOutput
-dispersion = 2.156, p-value = 0.04
+dispersion = 2.1415, p-value = 0.04
 alternative hypothesis: two.sided
 
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 166.67, p-value < 2.2e-16
+alternative hypothesis: two.sided
+
+
+--- damsel_nosite ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.11398, p-value = 0.01435
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 2.156, p-value = 0.04
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -215,20 +285,20 @@ ratioObsSim = 130.43, p-value < 2.2e-16
 alternative hypothesis: two.sided
 
 
- damsel_zi 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 2.4206, p-value = 0.016
-alternative hypothesis: two.sided
-
+--- damsel_zi ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.10532, p-value = 0.02955
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 2.4206, p-value = 0.016
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -239,20 +309,20 @@ ratioObsSim = 1.005, p-value = 1
 alternative hypothesis: two.sided
 
 
- damsel_disp 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 1.702, p-value = 0.138
-alternative hypothesis: two.sided
-
+--- damsel_disp ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.10067, p-value = 0.0425
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.702, p-value = 0.138
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -263,20 +333,20 @@ ratioObsSim = 41.667, p-value < 2.2e-16
 alternative hypothesis: two.sided
 
 
- damsel_zidisp 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 1.3442, p-value = 0.376
-alternative hypothesis: two.sided
-
+--- damsel_zidisp ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.074159, p-value = 0.2469
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.3442, p-value = 0.376
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -287,20 +357,20 @@ ratioObsSim = 1.1207, p-value = 0.986
 alternative hypothesis: two.sided
 
 
- taxon_pois 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 1.0714, p-value = 0.004
-alternative hypothesis: two.sided
-
+--- taxon_pois ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.050465, p-value = 1.801e-07
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.0714, p-value = 0.004
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -311,20 +381,20 @@ ratioObsSim = 1.0481, p-value < 2.2e-16
 alternative hypothesis: two.sided
 
 
- taxon_nb1 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 1.1424, p-value = 0.028
-alternative hypothesis: two.sided
-
+--- taxon_nb1 ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.048802, p-value = 5.155e-07
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.1424, p-value = 0.028
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -335,20 +405,68 @@ ratioObsSim = 0.97519, p-value = 0.006
 alternative hypothesis: two.sided
 
 
- taxon_disp_method 
+--- taxon_nb2 ---
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.043898, p-value = 9.331e-06
+alternative hypothesis: two-sided
+
 
 	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
 
 data:  simulationOutput
-dispersion = 0.14503, p-value = 0.002
+dispersion = 0.31105, p-value = 0.084
 alternative hypothesis: two.sided
 
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 0.99745, p-value = 0.798
+alternative hypothesis: two.sided
+
+
+--- taxon_estimable ---
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  simulationOutput$scaledResiduals
+D = 0.048327, p-value = 4.48e-06
+alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.32412, p-value = 0.102
+alternative hypothesis: two.sided
+
+
+	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
+	fitted model
+
+data:  simulationOutput
+ratioObsSim = 0.99519, p-value = 0.694
+alternative hypothesis: two.sided
+
+
+--- taxon_disp_method ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.043939, p-value = 4.273e-05
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.14503, p-value = 0.002
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -359,20 +477,20 @@ ratioObsSim = 0.99809, p-value = 0.868
 alternative hypothesis: two.sided
 
 
- abundance_rep 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 0.92068, p-value = 0.948
-alternative hypothesis: two.sided
-
+--- abundance_rep ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.11535, p-value = 0.00976
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.92068, p-value = 0.948
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -383,20 +501,20 @@ ratioObsSim = 1.466, p-value = 0.308
 alternative hypothesis: two.sided
 
 
- abundance_no_fusilier 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 0.69783, p-value = 0.502
-alternative hypothesis: two.sided
-
+--- abundance_no_fusilier ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.065765, p-value = 0.3526
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.69783, p-value = 0.502
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -407,20 +525,20 @@ ratioObsSim = 2.7174, p-value = 0.002
 alternative hypothesis: two.sided
 
 
- abundance_complete 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 0.54242, p-value = 0.302
-alternative hypothesis: two.sided
-
+--- abundance_complete ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
 D = 0.090188, p-value = 0.09862
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 0.54242, p-value = 0.302
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
@@ -431,50 +549,70 @@ ratioObsSim = 1.4959, p-value = 0.29
 alternative hypothesis: two.sided
 
 
- damsel_rep 
-
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
-
-data:  simulationOutput
-dispersion = 2.1702, p-value = 0.042
-alternative hypothesis: two.sided
-
+--- damsel_rep ---
 
 	Asymptotic one-sample Kolmogorov-Smirnov test
 
 data:  simulationOutput$scaledResiduals
-D = 0.1325, p-value = 0.002532
+D = 0.14491, p-value = 0.0006844
 alternative hypothesis: two-sided
+
+
+	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+
+data:  simulationOutput
+dispersion = 1.3927, p-value = 0.242
+alternative hypothesis: two.sided
 
 
 	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
 	fitted model
 
 data:  simulationOutput
-ratioObsSim = 120, p-value < 2.2e-16
+ratioObsSim = 1.1429, p-value = 0.992
 alternative hypothesis: two.sided
 
 
- taxon_estimable 
+### PRIMARY MODEL OUTLIER TESTS ###
 
-	DHARMa nonparametric dispersion test via sd of residuals fitted vs. simulated
+--- abundance ---
 
-data:  simulationOutput
-dispersion = 0.32412, p-value = 0.102
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
 alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.00 0.01
+sample estimates:
+outlier frequency (expected: 0.00155 ) 
+                                     0 
 
 
-	Asymptotic one-sample Kolmogorov-Smirnov test
+--- damsel ---
 
-data:  simulationOutput$scaledResiduals
-D = 0.048327, p-value = 4.48e-06
-alternative hypothesis: two-sided
+	DHARMa bootstrapped outlier test
 
-
-	DHARMa zero-inflation test via comparison to expected zeros with simulation under H0 =
-	fitted model
-
-data:  simulationOutput
-ratioObsSim = 0.99519, p-value = 0.694
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 1, observations = 190, p-value = 0.52
 alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000000000 0.005263158
+sample estimates:
+outlier frequency (expected: 0.00147368421052632 ) 
+                                       0.005263158 
+
+
+--- taxon ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 4, observations = 2785, p-value = 0.46
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000000000 0.001795332
+sample estimates:
+outlier frequency (expected: 0.000868940754039497 ) 
+                                        0.001436266 
 
