@@ -43,19 +43,90 @@ invisible(lapply(c(raw_dir, clean_dir, fits_dir, plots_dir, tables_dir,
                  dir.create, recursive = TRUE, showWarnings = FALSE))
 
 dir.create(file.path(eda_dir, "plots"), recursive = TRUE, showWarnings = FALSE)
+abundance_summary_dir <- file.path(summaries_dir, "abundance")
+assemblage_summary_dir <- file.path(summaries_dir, "assemblage")
+taxon_summary_dir <- file.path(summaries_dir, "taxon")
+walk(c(abundance_summary_dir, assemblage_summary_dir, taxon_summary_dir),
+     dir.create, recursive = TRUE, showWarnings = FALSE)
 
 #### Method definitions ####
 methods_raw <- c("BuddyA", "BuddyB", "360 View", "Pan", "Interactive 360")
 methods <- c("UVC", "360 View", "Pan", "Interactive 360")
 video_methods <- methods[-1]
 
+# tol pallete
 method_cols <- c(
-  "UVC" = "#555555",
-  "360 View" = "#D18B59",
-  "Pan" = "#468A9A",
-  "Interactive 360" = "#7565A5"
+  "UVC"      = "#332288",
+  "360 View" = "#88CCEE",
+  "Pan"      = "#44AA99",
+  "Interactive 360" = "#117733"
 )
 
+
+method_cols <- c(
+  "UVC"      = "#DFC3A5",
+  "360 View" = "#8FA888",
+  "Pan"      = "#477F91",
+  "Interactive 360"   = "#1F4E6B"
+)
+
+decomposition_cols <- c(
+  "Non-detection" = "#B48C6A",
+  "Lower paired counts" = "#DFC3A5",
+  "Higher paired counts" = "#82B8A9",
+  "Video-only counts" = "#288773"
+)
+
+
+#### Taxonomic lookup ####
+
+taxon_lookup <- tribble(
+  ~fish_group,                 ~common_name,                 ~scientific_name,               ~italicise,
+  "parrotfish",                "Parrotfish",                 "Scarinae",                     FALSE,
+  "rabbitfish",                "Rabbitfish",                 "Siganidae",                    FALSE,
+  "batfish",                   "Batfish",                    "Ephippidae",                   FALSE,
+  "butterflyfish",              "Butterflyfish",              "Chaetodontidae",               FALSE,
+  "angelfish",                 "Angelfish",                  "Pomacanthidae",                FALSE,
+  "fusilier",                  "Fusiliers",                  "Caesionidae",                  FALSE,
+  "breams",                    "Breams",                     "Nemipteridae",                 FALSE,
+  "cleaner_wrasse",             "Cleaner wrasse",             "Labroides",                    TRUE,
+  "thicklip_wrasse",            "Thicklip wrasse",            "Hemigymnus",                   TRUE,
+  "red_breast_wrasse",          "Red-breast wrasse",          "Cheilinus fasciatus",          TRUE,
+  "slingjaw",                  "Slingjaw wrasse",            "Epibulus insidiator",          TRUE,
+  "sweetlips",                 "Sweetlips",                  "Plectorhinchinae",             FALSE,
+  "squirrelfish_soldierfish",   "Squirrelfish / soldierfish", "Holocentridae",                FALSE,
+  "triggerfish",               "Triggerfish",                "Balistidae",                   FALSE,
+  "ray",                       "Rays",                       "Batoidea",                     FALSE,
+  "porcupine_puffer",           "Porcupinefish / pufferfish", "Diodontidae / Tetraodontidae", FALSE,
+  "snapper",                   "Snapper",                    "Lutjanidae",                   FALSE,
+  "eel",                       "Moray eels",                 "Muraenidae",                   FALSE,
+  "trevally",                   "Trevally",                   "Carangidae",                   FALSE,
+  "emperorfish",               "Emperorfish",                "Lethrinidae",                  FALSE,
+  "grouper",                   "Grouper",                    "Epinephelidae",                FALSE,
+  "mackerels",                 "Mackerels",                  "Scombridae",                   FALSE,
+  "barracuda",                 "Barracuda",                  "Sphyraenidae",                 FALSE,
+  "damselfish",                "Damselfish",                 "Pomacentridae",                FALSE
+)
+
+#### Taxonomic label helpers ####
+
+taxon_common <- set_names(taxon_lookup$common_name, taxon_lookup$fish_group)
+taxon_scientific <- set_names(taxon_lookup$scientific_name, taxon_lookup$fish_group)
+
+taxon_labels <- function(x) {
+  idx <- match(x, taxon_lookup$fish_group)
+  scientific <- taxon_lookup$scientific_name[idx]
+  parse(text = if_else(taxon_lookup$italicise[idx],
+                       paste0("italic('", scientific, "')"),
+                       paste0("'", scientific, "'")))
+}
+
+# method_cols <- c(
+#   "UVC"             = "#91AD98",
+#   "360 View"        = "#629E89",
+#   "Pan"             = "#288773",
+#   "Interactive 360" = "#145447"
+# )
 #### Plot settings ####
 theme_manuscript <- theme_classic(base_size = 12) +
   theme(
@@ -82,10 +153,12 @@ save_figure <- function(plot,
                         width = figure_width,
                         dir = plots_dir,
                         dpi = figure_dpi,
+                        height = NULL,
                         bg = "white") {
   
   size <- match.arg(size)
-  height <- if (size == "half") half_page_height else full_page_height
+  if (is.null(height)) height <- if (size == "half") half_page_height 
+      else full_page_height
   
   png_path <- file.path(dir, paste0(filename, ".png"))
   pdf_path <- file.path(dir, paste0(filename, ".pdf"))

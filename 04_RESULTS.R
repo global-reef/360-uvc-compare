@@ -36,7 +36,7 @@ print(survey_observations)
 write_csv(survey_summary, file.path(summaries_dir, "survey_summary.csv"))
 write_csv(survey_observations, file.path(summaries_dir, "survey_observations.csv"))
 
-#### B. Shared results functions ####
+#### B. Helpers ####
 
 # EMMs evaluated at mean covariate values and zero-valued random effects.
 
@@ -518,6 +518,35 @@ damsel_sensitivity <- list(
 ) %>%
   map_dfr(get_contrasts, .id = "model")
 
+#### Abundance discrepancy decomposition ####
+
+taxon_decomposition <- bind_rows(
+  taxon_paired,
+  damsel_paired %>% mutate(fish_group = "damselfish")
+) %>%
+  filter(!is.na(uvc), !is.na(video)) %>%
+  group_by(fish_group, method) %>%
+  summarise(
+    n_surveys = n(),
+    n_uvc_positive = sum(uvc > 0),
+    total_uvc = sum(uvc),
+    total_video = sum(video),
+    missed = -sum(uvc[video == 0]),
+    joint_lower = sum(pmin(video - uvc, 0)[uvc > 0 & video > 0]),
+    joint_higher = sum(pmax(video - uvc, 0)[uvc > 0 & video > 0]),
+    video_only = sum(video[uvc == 0]),
+    net_difference = total_video - total_uvc,
+    .groups = "drop"
+  ) %>%
+  filter(total_uvc > 0) %>%
+  mutate(across(c(missed, joint_lower, joint_higher, video_only, net_difference),
+                ~.x / total_uvc * 100))
+
+
+write_csv(taxon_decomposition,
+          file.path(taxon_summary_dir, "taxon_abundance_decomposition.csv"))
+
+
 #### H. Save results ####
 
 print(taxon_detection, n = Inf, width = Inf)
@@ -682,6 +711,33 @@ table_taxon_contrasts <- taxon_contrasts %>%
 
 write_csv(table_taxon_contrasts,
           file.path(tables_dir, "supplementary", "taxon_abundance_contrasts.csv"))
+
+#### H. Taxon-specific abundance ratios: manuscript table ####
+
+table_taxon_ratios <- bind_rows(
+  taxon_contrasts %>% mutate(p_plot = p_fdr),
+  damsel_contrasts %>%
+    filter(comparison == "Video vs UVC") %>%
+    mutate(fish_group = "damselfish", p_plot = p_adjusted)
+) %>%
+  mutate(
+    fish_group = factor(fish_group, levels = c("damselfish", fish_groups)),
+    method = factor(str_remove(contrast, " / UVC$"), levels = video_methods),
+    result = sprintf("%.0f (%.0f–%.0f)%s",
+                     ratio * 100, lower * 100, upper * 100,
+                     if_else(p_plot < 0.05, " *", ""))
+  ) %>%
+  arrange(fish_group, method) %>%
+  transmute(
+    Taxon = unname(taxon_scientific[as.character(fish_group)]),
+    method, result
+  ) %>%
+  pivot_wider(names_from = method, values_from = result)
+
+print(table_taxon_ratios, n = Inf, width = Inf)
+
+write_csv(table_taxon_ratios,
+          file.path(tables_dir, "manuscript", "taxon_abundance_ratios.csv"))
 
 cat("\nResults summaries and manuscript tables saved to:",
     analysis_dir, "\n")
