@@ -147,7 +147,10 @@ get_diver_agreement <- function(paired_data) {
       mean_signed_difference = mean(BuddyB - BuddyA),
       mean_absolute_difference = mean(abs(BuddyB - BuddyA)),
       median_absolute_difference = median(abs(BuddyB - BuddyA)),
-      max_absolute_difference = max(abs(BuddyB - BuddyA))
+      max_absolute_difference = max(abs(BuddyB - BuddyA)),
+      median_signed_difference = median(BuddyB - BuddyA),
+      absolute_difference_q25 = quantile(abs(BuddyB - BuddyA), 0.25),
+      absolute_difference_q75 = quantile(abs(BuddyB - BuddyA), 0.75)
     )
 }
 
@@ -168,6 +171,7 @@ abundance_observed <- fish_matched %>%
     minimum = min(total_abundance, na.rm = TRUE),
     maximum = max(total_abundance, na.rm = TRUE),
     n_zero = sum(total_abundance == 0, na.rm = TRUE),
+    total = sum(total_abundance, na.rm = TRUE),
     .groups = "drop"
   )
 

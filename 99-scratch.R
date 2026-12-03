@@ -1,6 +1,15 @@
-
-
+fish_matched %>%
+  mutate(abundance = rowSums(pick(total_abundance, damselcount), na.rm = TRUE)) %>%
+  group_by(method) %>%
+  summarise(
+    n = n(),
+    total = sum(abundance),
+    mean = mean(abundance),
+    sd = sd(abundance),
+    .groups = "drop"
+  )
 ### 05. FIGURE 5: TAXON-SPECIFIC ABUNDANCE RATIOS ####
+# not using 
 
 #### A. Prepare model estimates ####
 
