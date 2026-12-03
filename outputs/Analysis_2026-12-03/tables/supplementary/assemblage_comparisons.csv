@@ -1,0 +1,7 @@
+Method 1,Method 2,Pseudo-F,R² (%),Adjusted p
+UVC,360 View,17.86,11.76,<0.001
+UVC,Pan,14.52,9.14,<0.001
+UVC,Interactive 360,17.4,7.5,<0.001
+360 View,Pan,2.54,1.21,0.033
+360 View,Interactive 360,6.82,2.73,<0.001
+Pan,Interactive 360,3.64,0.84,0.014

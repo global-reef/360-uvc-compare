@@ -1,0 +1,2 @@
+n_surveys,n_sites,first_date,last_date,depth_mean,depth_sd,depth_min,depth_max,visibility_mean,visibility_sd,visibility_min,visibility_max
+40,7,2026-06-15,2026-07-31,11.25,4.770367937215143,5,20,11.05,4.90917508345343,4,21

@@ -1,0 +1,1000 @@
+
+### 01. GENERAL FISH ABUNDANCE ###
+
+--- Candidate distributions ---
+                 df      AIC
+m_abundance_pois  8 7639.646
+m_abundance_nb1   9 2013.681
+m_abundance_nb2   9 1921.762
+
+--- Primary model ---
+ Family: nbinom2  ( log )
+Formula:          total_abundance ~ method + depth_m + visibility_m + (1 | site) +  
+    (1 | survey_code)
+Data: fish_matched
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   1921.8    1951.4    -951.9    1903.8       191 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 1.0804   1.039   
+ survey_code (Intercept) 0.9584   0.979   
+Number of obs: 200, groups:  site, 7; survey_code, 40
+
+Dispersion parameter for nbinom2 family ():  2.2 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            4.83763    1.13732   4.254 2.10e-05 ***
+method360 View        -1.12764    0.14819  -7.609 2.76e-14 ***
+methodPan             -1.10239    0.14615  -7.543 4.59e-14 ***
+methodInteractive 360 -0.74446    0.14365  -5.183 2.19e-07 ***
+depth_m               -0.06057    0.05442  -1.113    0.266    
+visibility_m           0.01015    0.05740   0.177    0.860    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Hypothesis tests ---
+Single term deletions
+
+Model:
+total_abundance ~ method + depth_m + visibility_m + (1 | site) + 
+    (1 | survey_code)
+             Df    AIC    LRT  Pr(>Chi)    
+<none>          1921.8                     
+method        3 1988.2 72.423 1.292e-15 ***
+depth_m       1 1920.9  1.154    0.2828    
+visibility_m  1 1919.8  0.031    0.8595    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Within-method replication sensitivity ---
+                df      AIC
+m_abundance      9 1921.762
+m_abundance_rep 10 1921.292
+ Family: nbinom2  ( log )
+Formula:          total_abundance ~ method + depth_m + visibility_m + (1 | site) +  
+    (1 | survey_code) + (1 | survey_code:method)
+Data: fish_matched
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   1921.3    1954.3    -950.6    1901.3       190 
+
+Random effects:
+
+Conditional model:
+ Groups             Name        Variance Std.Dev.
+ site               (Intercept) 1.1687   1.0810  
+ survey_code        (Intercept) 0.9371   0.9680  
+ survey_code:method (Intercept) 0.1217   0.3488  
+Number of obs: 200, groups:  site, 7; survey_code, 40; survey_code:method, 160
+
+Dispersion parameter for nbinom2 family (): 2.76 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            4.84923    1.12879   4.296 1.74e-05 ***
+method360 View        -1.19990    0.16150  -7.430 1.09e-13 ***
+methodPan             -1.11549    0.15493  -7.200 6.02e-13 ***
+methodInteractive 360 -0.75243    0.15246  -4.935 8.00e-07 ***
+depth_m               -0.06541    0.05413  -1.208    0.227    
+visibility_m           0.00880    0.05698   0.154    0.877    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Fusilier exclusion sensitivity ---
+ Family: nbinom2  ( log )
+Formula:          abundance_no_fusilier ~ method + depth_m + visibility_m + (1 |  
+    site) + (1 | survey_code)
+Data: fish_matched %>% mutate(abundance_no_fusilier = rowSums(pick(all_of(setdiff(fish_groups,  
+    "fusilier"))), na.rm = TRUE))
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   1566.2    1595.8    -774.1    1548.2       191 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 0.5717   0.7561  
+ survey_code (Intercept) 0.3333   0.5773  
+Number of obs: 200, groups:  site, 7; survey_code, 40
+
+Dispersion parameter for nbinom2 family (): 4.52 
+
+Conditional model:
+                       Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            3.589915   0.637571   5.631 1.80e-08 ***
+method360 View        -1.256773   0.111123 -11.310  < 2e-16 ***
+methodPan             -1.078541   0.107273 -10.054  < 2e-16 ***
+methodInteractive 360 -0.736551   0.104583  -7.043 1.88e-12 ***
+depth_m               -0.004355   0.030111  -0.145    0.885    
+visibility_m           0.014584   0.032618   0.447    0.655    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Complete taxonomic coverage sensitivity ---
+ Family: nbinom2  ( log )
+Formula:          total_abundance ~ method + depth_m + visibility_m + (1 | site) +  
+    (1 | survey_code)
+Data: filter(fish_matched, n_missing_groups == 0)
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   1765.2    1794.2    -873.6    1747.2       176 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 1.2031   1.0969  
+ survey_code (Intercept) 0.9813   0.9906  
+Number of obs: 185, groups:  site, 7; survey_code, 37
+
+Dispersion parameter for nbinom2 family (): 2.22 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            5.00869    1.29480   3.868  0.00011 ***
+method360 View        -1.15702    0.15391  -7.518 5.58e-14 ***
+methodPan             -1.16221    0.15204  -7.644 2.11e-14 ***
+methodInteractive 360 -0.76769    0.14922  -5.145 2.68e-07 ***
+depth_m               -0.04357    0.06165  -0.707  0.47971    
+visibility_m          -0.01893    0.06440  -0.294  0.76881    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+### 02. DAMSELFISH ABUNDANCE ###
+
+--- Candidate distributions ---
+              df       AIC
+m_damsel_pois  8 41966.453
+m_damsel_nb1   9  2752.900
+m_damsel_nb2   9  2642.941
+
+--- Alternative variance structures ---
+                     df      AIC
+m_damsel_nb2          9 2642.941
+m_damsel_nosite       8 2641.221
+m_damsel_zi           9 2628.785
+m_damsel_disp        11 2639.422
+m_damsel_zidisp      12 2619.797
+m_damsel_zidisp_site 13 2620.039
+
+--- Primary model ---
+ Family: nbinom2  ( log )
+Formula:          damselcount ~ method + depth_m + visibility_m + (1 | survey_code) +      (1 | site)
+Zero inflation:               ~1
+Dispersion:                   ~method
+Data: fish_matched
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   2620.0    2662.3   -1297.0    2594.0       177 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ survey_code (Intercept) 0.5791   0.7610  
+ site        (Intercept) 0.4206   0.6485  
+Number of obs: 190, groups:  survey_code, 38; site, 7
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            6.71228    0.93908   7.148 8.82e-13 ***
+method360 View        -1.51922    0.14313 -10.614  < 2e-16 ***
+methodPan             -0.86384    0.11153  -7.745 9.53e-15 ***
+methodInteractive 360 -0.60573    0.08912  -6.797 1.07e-11 ***
+depth_m               -0.03170    0.04738  -0.669    0.504    
+visibility_m           0.03045    0.04305   0.707    0.479    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Zero-inflation model:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -4.2766     0.6609  -6.471 9.77e-11 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Dispersion model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)             1.1389     0.2064   5.517 3.45e-08 ***
+method360 View         -0.5330     0.3307  -1.612   0.1070    
+methodPan               0.2908     0.3785   0.768   0.4422    
+methodInteractive 360   1.4000     0.6127   2.285   0.0223 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Hypothesis tests ---
+Single term deletions
+
+Model:
+damselcount ~ method + depth_m + visibility_m + (1 | survey_code) + 
+    (1 | site)
+             Df    AIC    LRT Pr(>Chi)    
+<none>          2620.0                    
+method        3 2706.4 92.355   <2e-16 ***
+depth_m       1 2618.4  0.409   0.5223    
+visibility_m  1 2618.5  0.495   0.4818    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Within-method replication sensitivity ---
+             df      AIC
+m_damsel     13 2620.039
+m_damsel_rep 14 2617.032
+ Family: nbinom2  ( log )
+Formula:          damselcount ~ method + depth_m + visibility_m + (1 | survey_code) +  
+    (1 | site) + (1 | survey_code:method)
+Zero inflation:               ~1
+Dispersion:                   ~method
+Data: fish_matched
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   2617.0    2662.5   -1294.5    2589.0       176 
+
+Random effects:
+
+Conditional model:
+ Groups             Name        Variance Std.Dev.
+ survey_code        (Intercept) 0.55202  0.7430  
+ site               (Intercept) 0.43319  0.6582  
+ survey_code:method (Intercept) 0.08079  0.2842  
+Number of obs: 190, groups:  survey_code, 38; site, 7; survey_code:method, 152
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            6.75559    0.90823   7.438 1.02e-13 ***
+method360 View        -1.51091    0.15227  -9.923  < 2e-16 ***
+methodPan             -0.88146    0.11527  -7.647 2.06e-14 ***
+methodInteractive 360 -0.61280    0.09167  -6.685 2.31e-11 ***
+depth_m               -0.03547    0.04573  -0.776    0.438    
+visibility_m           0.02798    0.04199   0.666    0.505    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Zero-inflation model:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -4.2727     0.6578  -6.495 8.31e-11 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Dispersion model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)             1.3389     0.2095   6.392 1.64e-10 ***
+method360 View         -0.6476     0.3521  -1.839   0.0659 .  
+methodPan               0.5999     0.5451   1.100   0.2711    
+methodInteractive 360  16.8991    37.1374   0.455   0.6491    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+### 03. ASSEMBLAGE COMPOSITION ###
+
+--- Multivariate dispersion ---
+
+Permutation test for homogeneity of multivariate dispersions
+Blocks:  community_data$survey_code 
+Permutation: free
+Number of permutations: 9999
+
+Response: Distances
+           Df  Sum Sq   Mean Sq     F N.Perm Pr(>F)    
+Groups      3 0.08923 0.0297428 9.216   9999  1e-04 ***
+Residuals 144 0.46473 0.0032273                        
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Mean distance to group spatial median ---
+# A tibble: 4 × 2
+  method          mean_distance
+  <fct>                   <dbl>
+1 UVC                     0.723
+2 360 View                0.792
+3 Pan                     0.763
+4 Interactive 360         0.760
+
+--- Primary PERMANOVA ---
+Permutation test for adonis under reduced model
+Marginal effects of terms
+Blocks:  community_data$survey_code 
+Permutation: free
+Number of permutations: 9999
+
+adonis2(formula = community_dist ~ survey_code + method, data = community_data, permutations = community_perm, by = "margin")
+             Df SumOfSqs      R2      F Pr(>F)    
+survey_code  36  20.1198 0.67317  8.145  1e-04 ***
+method        3   2.3577 0.07888 11.453  1e-04 ***
+Residual    108   7.4106 0.24795                  
+Total       147  29.8881 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Untransformed abundance sensitivity ---
+Permutation test for adonis under reduced model
+Marginal effects of terms
+Blocks:  community_data$survey_code 
+Permutation: free
+Number of permutations: 9999
+
+adonis2(formula = community_dist_raw ~ survey_code + method, data = community_data, permutations = community_perm, by = "margin")
+             Df SumOfSqs      R2      F Pr(>F)    
+survey_code  36   29.343 0.64790 6.6073  1e-04 ***
+method        3    2.624 0.05793 7.0891  1e-04 ***
+Residual    108   13.323 0.29417                  
+Total       147   45.290 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Zero adjustment sensitivity ---
+Permutation test for adonis under reduced model
+Marginal effects of terms
+Blocks:  community_data$survey_code 
+Permutation: free
+Number of permutations: 9999
+
+adonis2(formula = community_dist_dummy ~ survey_code + method, data = community_data, permutations = community_perm, by = "margin")
+             Df SumOfSqs      R2      F Pr(>F)    
+survey_code  36   22.950 0.63034 6.1196  1e-04 ***
+method        3    2.208 0.06065 7.0662  1e-04 ***
+Residual    108   11.251 0.30901                  
+Total       147   36.409 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Relative abundance sensitivity ---
+Permutation test for adonis under reduced model
+Marginal effects of terms
+Blocks:  community_data$survey_code 
+Permutation: free
+Number of permutations: 9999
+
+adonis2(formula = community_relative ~ survey_code + method, data = community_data, permutations = community_perm, method = "bray", by = "margin")
+             Df SumOfSqs      R2      F Pr(>F)    
+survey_code  36   27.542 0.61988 5.5031  1e-04 ***
+method        3    1.875 0.04220 4.4956  1e-04 ***
+Residual    108   15.015 0.33792                  
+Total       147   44.432 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- NMDS ordination ---
+
+Call:
+metaMDS(comm = community_dist, k = 2, trymax = 1000, trace = FALSE) 
+
+global Multidimensional Scaling using monoMDS
+
+Data:     community_dist 
+Distance: bray 
+
+Dimensions: 2 
+Stress:     0.1807794 
+Stress type 1, weak ties
+Best solution was repeated 1 time in 134 tries
+The best solution was from try 70 (random start)
+Scaling: centring, PC rotation, halfchange scaling 
+Species: scores missing
+
+
+### 04. TAXON-SPECIFIC ABUNDANCE ###
+
+--- Taxon eligibility and estimability ---
+# A tibble: 23 × 6
+   fish_group               n_surveys n_present occurrence eligible all_methods_positive
+   <fct>                        <int>     <int>      <dbl> <lgl>    <lgl>               
+ 1 parrotfish                      39        39     1      TRUE     TRUE                
+ 2 rabbitfish                      40        30     0.75   TRUE     TRUE                
+ 3 batfish                         39         3     0.0769 FALSE    FALSE               
+ 4 butterflyfish                   40        37     0.925  TRUE     TRUE                
+ 5 angelfish                       40        13     0.325  TRUE     TRUE                
+ 6 fusilier                        40        29     0.725  TRUE     TRUE                
+ 7 breams                          40        22     0.55   TRUE     TRUE                
+ 8 cleaner_wrasse                  40        24     0.6    TRUE     TRUE                
+ 9 thicklip_wrasse                 40        20     0.5    TRUE     TRUE                
+10 red_breast_wrasse               39        23     0.590  TRUE     TRUE                
+11 slingjaw                        40        16     0.4    TRUE     TRUE                
+12 sweetlips                       40         7     0.175  TRUE     FALSE               
+13 squirrelfish_soldierfish        40        10     0.25   TRUE     FALSE               
+14 triggerfish                     40         2     0.05   FALSE    FALSE               
+15 ray                             40         2     0.05   FALSE    FALSE               
+16 porcupine_puffer                40         1     0.025  FALSE    FALSE               
+17 snapper                         39        20     0.513  TRUE     TRUE                
+18 eel                             40         1     0.025  FALSE    FALSE               
+19 trevally                        40        17     0.425  TRUE     TRUE                
+20 emperorfish                     40        10     0.25   TRUE     TRUE                
+21 grouper                         40        39     0.975  TRUE     TRUE                
+22 mackerels                       40         0     0      FALSE    FALSE               
+23 barracuda                       40         2     0.05   FALSE    TRUE                
+
+--- Candidate model comparisons ---
+# A tibble: 56 × 13
+   fish_group        candidate      selected   AIC delta_AIC convergence positive_hessian singular
+   <chr>             <chr>          <lgl>    <dbl>     <dbl>       <int> <lgl>            <lgl>   
+ 1 angelfish         Poisson_site   TRUE      243.     0               0 TRUE             FALSE   
+ 2 angelfish         NB2_site       FALSE     245.     1.37            0 TRUE             FALSE   
+ 3 angelfish         Poisson_survey FALSE     246.     2.67            0 TRUE             FALSE   
+ 4 angelfish         NB2_survey     FALSE     247.     4.16            0 TRUE             FALSE   
+ 5 breams            NB2_site       FALSE     563.     0               0 TRUE             FALSE   
+ 6 breams            NB2_survey     TRUE      563.     0.664           0 TRUE             FALSE   
+ 7 breams            Poisson_survey FALSE     881.   319.              0 TRUE             FALSE   
+ 8 breams            Poisson_site   FALSE     881.   319.              0 TRUE             FALSE   
+ 9 butterflyfish     NB2_survey     FALSE     852.     0               0 TRUE             FALSE   
+10 butterflyfish     NB2_site       TRUE      853.     1.20            0 TRUE             FALSE   
+11 butterflyfish     Poisson_survey FALSE     873.    20.7             0 TRUE             FALSE   
+12 butterflyfish     Poisson_site   FALSE     874.    21.9             0 TRUE             FALSE   
+13 cleaner_wrasse    NB2_survey     TRUE      344.     0               0 TRUE             FALSE   
+14 cleaner_wrasse    NB2_site       FALSE     346.     2.00            0 TRUE             TRUE    
+15 cleaner_wrasse    Poisson_survey FALSE     352.     7.62            0 TRUE             FALSE   
+16 cleaner_wrasse    Poisson_site   FALSE     354.     9.62            0 TRUE             TRUE    
+17 emperorfish       Poisson_survey TRUE      167.     0               0 TRUE             FALSE   
+18 emperorfish       NB2_survey     FALSE     168.     1.19            0 TRUE             FALSE   
+19 emperorfish       Poisson_site   FALSE     169.     2.00            0 TRUE             TRUE    
+20 emperorfish       NB2_site       FALSE     170.     3.19            0 TRUE             TRUE    
+21 fusilier          NB2_site       TRUE     1251.     0               0 TRUE             FALSE   
+22 fusilier          NB2_survey     FALSE    1256.     5.05            0 TRUE             FALSE   
+23 fusilier          Poisson_site   FALSE    8206.  6955.              0 TRUE             FALSE   
+24 fusilier          Poisson_survey FALSE    8210.  6959.              0 TRUE             FALSE   
+25 grouper           NB2_survey     TRUE      776.     0               0 TRUE             FALSE   
+26 grouper           NB2_site       FALSE     777.     0.277           0 TRUE             FALSE   
+27 grouper           Poisson_survey FALSE     796.    19.6             0 TRUE             FALSE   
+28 grouper           Poisson_site   FALSE     796.    19.8             0 TRUE             FALSE   
+29 parrotfish        NB2_site       TRUE      838.     0               0 TRUE             FALSE   
+30 parrotfish        Poisson_site   FALSE     840.     2.01            0 TRUE             FALSE   
+31 parrotfish        NB2_survey     FALSE     847.     8.71            0 TRUE             FALSE   
+32 parrotfish        Poisson_survey FALSE     849.    10.6             0 TRUE             FALSE   
+33 rabbitfish        NB2_site       TRUE      854.     0               0 TRUE             FALSE   
+34 rabbitfish        NB2_survey     FALSE     855.     1.14            0 TRUE             FALSE   
+35 rabbitfish        Poisson_site   FALSE    1071.   217.              0 TRUE             FALSE   
+36 rabbitfish        Poisson_survey FALSE    1072.   218.              0 TRUE             FALSE   
+37 red_breast_wrasse Poisson_site   TRUE      331.     0               0 TRUE             FALSE   
+38 red_breast_wrasse Poisson_survey FALSE     344.    12.9             0 TRUE             FALSE   
+39 red_breast_wrasse NB2_survey     FALSE     346.    14.9             0 TRUE             FALSE   
+40 red_breast_wrasse NB2_site       FALSE     333.    NA               1 TRUE             FALSE   
+41 slingjaw          Poisson_survey TRUE      267.     0               0 TRUE             FALSE   
+42 slingjaw          NB2_survey     FALSE     269.     2.00            0 TRUE             FALSE   
+43 slingjaw          Poisson_site   FALSE     269.     2.00            0 TRUE             TRUE    
+44 slingjaw          NB2_site       FALSE      NA     NA               0 FALSE            TRUE    
+45 snapper           NB2_site       TRUE      555.     0               0 TRUE             FALSE   
+46 snapper           NB2_survey     FALSE     567.    12.1             0 TRUE             FALSE   
+47 snapper           Poisson_site   FALSE     921.   366.              0 TRUE             FALSE   
+48 snapper           Poisson_survey FALSE     932.   377.              0 TRUE             FALSE   
+49 thicklip_wrasse   Poisson_survey TRUE      288.     0               0 TRUE             FALSE   
+50 thicklip_wrasse   Poisson_site   FALSE     289.     1.67            0 TRUE             FALSE   
+51 thicklip_wrasse   NB2_site       FALSE     291.     3.67            0 TRUE             FALSE   
+52 thicklip_wrasse   NB2_survey     FALSE      NA     NA               0 FALSE            FALSE   
+53 trevally          NB2_site       TRUE      454.     0               0 TRUE             FALSE   
+54 trevally          NB2_survey     FALSE     460.     6.22            0 TRUE             FALSE   
+55 trevally          Poisson_site   FALSE     532.    78.1             0 TRUE             FALSE   
+56 trevally          Poisson_survey FALSE     538.    83.9             0 TRUE             FALSE   
+   uniformity_p dispersion_ratio dispersion_p zero_ratio zero_inflation_p
+          <dbl>            <dbl>        <dbl>      <dbl>            <dbl>
+ 1     6.74e- 1           1.00          0.924      1.01             0.76 
+ 2     7.02e- 2           0.891         0.756      1.00             1    
+ 3     6.95e- 1           1.01          0.894      0.997            1    
+ 4     1.46e- 1           0.914         0.846      0.988            0.65 
+ 5     3.55e- 1           1.07          0.612      0.989            0.846
+ 6     3.21e- 1           1.06          0.588      0.987            0.812
+ 7     1.22e- 1           2.14          0          1.16             0    
+ 8     2.24e- 1           2.15          0          1.16             0    
+ 9     8.10e- 1           0.986         0.904      1.30             0.018
+10     8.26e- 1           0.977         0.986      1.30             0.038
+11     5.18e- 1           1.26          0.074      1.54             0    
+12     1.14e- 1           1.26          0.086      1.55             0    
+13     5.11e- 3           0.829         0.878      1.01             0.72 
+14     5.11e- 3           0.829         0.878      1.01             0.72 
+15     3.37e- 1           1.23          0.27       1.07             0.026
+16     3.37e- 1           1.23          0.27       1.07             0.026
+17     9.77e- 1           1.14          0.588      0.996            0.894
+18     7.01e- 1           1.13          0.612      0.987            0.518
+19     9.77e- 1           1.14          0.588      0.996            0.894
+20     7.01e- 1           1.13          0.612      0.987            0.518
+21     1.43e- 1           0.0662        0.034      1.08             0.122
+22     4.32e- 1           0.0744        0.036      1.09             0.088
+23     3.62e-16           1.48          0          1.68             0    
+24     9.21e-17           1.48          0          1.67             0    
+25     4.98e- 1           1.19          0.3        0.972            0.866
+26     2.96e- 1           1.17          0.394      0.974            0.87 
+27     8.21e- 1           1.49          0.002      1.06             0.626
+28     3.17e- 1           1.48          0.004      1.07             0.54 
+29     6.21e- 2           0.973         0.984      1.12             0.44 
+30     1.65e- 1           1.04          0.744      1.20             0.244
+31     2.29e- 1           0.987         0.932      1.11             0.526
+32     5.46e- 1           1.05          0.654      1.18             0.272
+33     5.19e- 2           0.860         0.892      1.14             0.06 
+34     9.13e- 1           0.831         0.994      1.14             0.032
+35     2.68e- 3           1.34          0.002      1.43             0    
+36     4.79e- 3           1.34          0.002      1.42             0    
+37     4.60e- 1           0.916         0.744      0.968            0.474
+38     3.95e- 1           0.917         0.742      0.960            0.37 
+39     5.96e- 2           0.916         0.756      0.961            0.354
+40    NA                 NA            NA         NA               NA    
+41     7.48e- 1           1.01          0.898      0.999            1    
+42     8.25e- 1           1.00          0.902      0.999            1    
+43     7.48e- 1           1.01          0.898      0.999            1    
+44    NA                 NA            NA         NA               NA    
+45     4.10e- 1           0.247         0.6        1.00             1    
+46     7.09e- 1           0.258         0.658      0.996            0.976
+47     1.01e- 1           1.11          0.2        1.15             0    
+48     6.65e- 4           1.11          0.144      1.13             0    
+49     7.91e- 1           1.09          0.588      0.990            0.844
+50     9.58e- 1           1.06          0.698      1.000            1    
+51     9.09e- 1           1.06          0.678      1.00             1    
+52    NA                 NA            NA         NA               NA    
+53     3.59e- 2           0.937         0.824      1.02             0.692
+54     8.42e- 1           0.891         0.856      1.01             0.87 
+55     1.31e- 1           1.34          0.016      1.10             0.002
+56     1.66e- 1           1.34          0.024      1.09             0.004
+
+--- Selected model specifications ---
+# A tibble: 14 × 2
+   fish_group        model         
+   <chr>             <chr>         
+ 1 angelfish         Poisson_site  
+ 2 breams            NB2_survey    
+ 3 butterflyfish     NB2_site      
+ 4 cleaner_wrasse    NB2_survey    
+ 5 emperorfish       Poisson_survey
+ 6 fusilier          NB2_site      
+ 7 grouper           NB2_survey    
+ 8 parrotfish        NB2_site      
+ 9 rabbitfish        NB2_site      
+10 red_breast_wrasse Poisson_site  
+11 slingjaw          Poisson_survey
+12 snapper           NB2_site      
+13 thicklip_wrasse   Poisson_survey
+14 trevally          NB2_site      
+
+--- Primary models ---
+
+--- angelfish ---
+ Family: poisson  ( log )
+Formula:          abundance ~ method + (1 | site) + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    243.3     263.1    -115.6     231.3       194 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 2.759    1.661   
+ survey_code (Intercept) 2.846    1.687   
+Number of obs: 200, groups:  site, 7; survey_code, 40
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)  
+(Intercept)            -2.1568     0.8802  -2.450   0.0143 *
+method360 View         -0.8329     0.3489  -2.387   0.0170 *
+methodPan              -0.7376     0.3356  -2.198   0.0280 *
+methodInteractive 360  -0.5705     0.3141  -1.816   0.0693 .
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- breams ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    563.4     583.1    -275.7     551.4       194 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ survey_code (Intercept) 4.711    2.17    
+Number of obs: 200, groups:  survey_code, 40
+
+Dispersion parameter for nbinom2 family (): 0.585 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            -0.2954     0.4722  -0.626 0.531513    
+method360 View         -1.0114     0.4513  -2.241 0.025022 *  
+methodPan              -1.6646     0.4462  -3.730 0.000191 ***
+methodInteractive 360  -0.9974     0.4070  -2.451 0.014260 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- butterflyfish ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method + (1 | site) + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    853.2     876.3    -419.6     839.2       193 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 0.08544  0.2923  
+ survey_code (Intercept) 0.51769  0.7195  
+Number of obs: 200, groups:  site, 7; survey_code, 40
+
+Dispersion parameter for nbinom2 family (): 5.62 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)             1.5279     0.1872   8.160 3.35e-16 ***
+method360 View         -1.2079     0.1602  -7.540 4.70e-14 ***
+methodPan              -1.0972     0.1559  -7.040 1.92e-12 ***
+methodInteractive 360  -1.0507     0.1531  -6.861 6.83e-12 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- cleaner_wrasse ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    344.4     364.2    -166.2     332.4       194 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ survey_code (Intercept) 1.387    1.178   
+Number of obs: 200, groups:  survey_code, 40
+
+Dispersion parameter for nbinom2 family (): 1.22 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            -0.1561     0.3079  -0.507    0.612    
+method360 View         -2.5095     0.5268  -4.764 1.90e-06 ***
+methodPan              -3.1178     0.6497  -4.799 1.59e-06 ***
+methodInteractive 360  -2.5783     0.5321  -4.846 1.26e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- emperorfish ---
+ Family: poisson  ( log )
+Formula:          abundance ~ method + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    166.7     183.2     -78.4     156.7       195 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ survey_code (Intercept) 8.245    2.871   
+Number of obs: 200, groups:  survey_code, 40
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)   
+(Intercept)             -3.505      1.277  -2.744  0.00607 **
+method360 View          -2.277      0.725  -3.141  0.00168 **
+methodPan               -2.277      0.725  -3.141  0.00168 **
+methodInteractive 360   -2.277      0.725  -3.141  0.00168 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- fusilier ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method + (1 | site) + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   1251.2    1274.3    -618.6    1237.2       193 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 3.354    1.831   
+ survey_code (Intercept) 8.358    2.891   
+Number of obs: 200, groups:  site, 7; survey_code, 40
+
+Dispersion parameter for nbinom2 family (): 0.346 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)             2.1600     0.9317   2.318 0.020431 *  
+method360 View         -1.9142     0.5024  -3.810 0.000139 ***
+methodPan              -1.8678     0.4784  -3.905 9.44e-05 ***
+methodInteractive 360  -1.5296     0.4896  -3.124 0.001782 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- grouper ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    776.5     796.2    -382.2     764.5       194 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ survey_code (Intercept) 0.2812   0.5303  
+Number of obs: 200, groups:  survey_code, 40
+
+Dispersion parameter for nbinom2 family (): 6.08 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)             1.6328     0.1101  14.829  < 2e-16 ***
+method360 View         -2.4076     0.2396 -10.047  < 2e-16 ***
+methodPan              -1.3587     0.1621  -8.381  < 2e-16 ***
+methodInteractive 360  -1.2101     0.1546  -7.826 5.03e-15 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- parrotfish ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method + (1 | site) + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    838.5     861.4    -412.2     824.5       188 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 0.2980   0.5459  
+ survey_code (Intercept) 0.3735   0.6112  
+Number of obs: 195, groups:  site, 7; survey_code, 39
+
+Dispersion parameter for nbinom2 family ():   17 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)             1.3427     0.2515   5.338 9.38e-08 ***
+method360 View         -0.8663     0.1361  -6.367 1.93e-10 ***
+methodPan              -0.6516     0.1266  -5.148 2.64e-07 ***
+methodInteractive 360  -0.1814     0.1110  -1.634    0.102    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- rabbitfish ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method + (1 | site) + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    854.0     877.1    -420.0     840.0       193 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 0.6846   0.8274  
+ survey_code (Intercept) 2.4561   1.5672  
+Number of obs: 200, groups:  site, 7; survey_code, 40
+
+Dispersion parameter for nbinom2 family (): 1.21 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)             0.8940     0.4573   1.955  0.05059 .  
+method360 View         -1.1681     0.2692  -4.339 1.43e-05 ***
+methodPan              -0.7616     0.2556  -2.979  0.00289 ** 
+methodInteractive 360  -0.3950     0.2397  -1.648  0.09944 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- red_breast_wrasse ---
+ Family: poisson  ( log )
+Formula:          abundance ~ method + (1 | site) + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    330.9     350.5    -159.4     318.9       189 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 1.5765   1.2556  
+ survey_code (Intercept) 0.9574   0.9785  
+Number of obs: 195, groups:  site, 7; survey_code, 39
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            -1.5584     0.6267  -2.486 0.012902 *  
+method360 View         -1.1716     0.3240  -3.616 0.000299 ***
+methodPan              -0.5250     0.2484  -2.114 0.034553 *  
+methodInteractive 360  -0.3915     0.2361  -1.658 0.097326 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- slingjaw ---
+ Family: poisson  ( log )
+Formula:          abundance ~ method + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    266.7     283.2    -128.4     256.7       195 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ survey_code (Intercept) 2.818    1.679   
+Number of obs: 200, groups:  survey_code, 40
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            -1.9579     0.4609  -4.248 2.16e-05 ***
+method360 View         -0.3528     0.3224  -1.094   0.2738    
+methodPan              -0.6152     0.3564  -1.726   0.0843 .  
+methodInteractive 360  -0.7205     0.3717  -1.939   0.0525 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- snapper ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method + (1 | site) + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    555.1     578.0    -270.6     541.1       188 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 13.167   3.629   
+ survey_code (Intercept)  4.292   2.072   
+Number of obs: 195, groups:  site, 7; survey_code, 39
+
+Dispersion parameter for nbinom2 family (): 0.666 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            -0.9736     1.6286  -0.598 0.549946    
+method360 View         -2.0073     0.4826  -4.159  3.2e-05 ***
+methodPan              -1.5870     0.4516  -3.514 0.000441 ***
+methodInteractive 360  -0.9067     0.4226  -2.146 0.031909 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- thicklip_wrasse ---
+ Family: poisson  ( log )
+Formula:          abundance ~ method + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    287.7     304.2    -138.8     277.7       195 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ survey_code (Intercept) 0.6831   0.8265  
+Number of obs: 200, groups:  survey_code, 40
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            -1.0076     0.2425  -4.155 3.25e-05 ***
+method360 View         -1.0745     0.4090  -2.627   0.0086 ** 
+methodPan              -0.6225     0.3396  -1.833   0.0667 .  
+methodInteractive 360  -0.9410     0.3865  -2.435   0.0149 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- trevally ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method + (1 | site) + (1 | survey_code)
+Data: dat
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+    453.9     476.9    -219.9     439.9       193 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ site        (Intercept) 3.270    1.808   
+ survey_code (Intercept) 2.867    1.693   
+Number of obs: 200, groups:  site, 7; survey_code, 40
+
+Dispersion parameter for nbinom2 family (): 1.06 
+
+Conditional model:
+                      Estimate Std. Error z value Pr(>|z|)  
+(Intercept)           -1.66677    0.87092  -1.914   0.0556 .
+method360 View        -0.06227    0.37416  -0.166   0.8678  
+methodPan             -0.29869    0.37805  -0.790   0.4295  
+methodInteractive 360 -0.01008    0.34952  -0.029   0.9770  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Combined model sensitivity ---
+ Family: nbinom2  ( log )
+Formula:          abundance ~ method * fish_group + (1 | site) + (1 | survey_code) +  
+    (1 | survey_code:fish_group) + (1 | observation_id)
+Dispersion:                 ~I(fish_group == "fusilier")
+Data: taxon_data_estimable
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   8012.6    8380.4   -3944.3    7888.6      2723 
+
+Random effects:
+
+Conditional model:
+ Groups                 Name        Variance Std.Dev.
+ site                   (Intercept) 0.55462  0.7447  
+ survey_code            (Intercept) 0.19381  0.4402  
+ survey_code:fish_group (Intercept) 2.14271  1.4638  
+ observation_id         (Intercept) 0.04443  0.2108  
+Number of obs: 2785, groups:  
+site, 7; survey_code, 40; survey_code:fish_group, 557; observation_id, 200
+
+Conditional model:
+                                                  Estimate Std. Error z value Pr(>|z|)    
+(Intercept)                                        1.37603    0.39610   3.474 0.000513 ***
+method360 View                                    -0.90769    0.20455  -4.438 9.10e-06 ***
+methodPan                                         -0.69922    0.19484  -3.589 0.000332 ***
+methodInteractive 360                             -0.15112    0.18280  -0.827 0.408407    
+fish_grouprabbitfish                              -0.48715    0.37080  -1.314 0.188920    
+fish_groupbutterflyfish                            0.19649    0.36156   0.543 0.586821    
+fish_groupangelfish                               -3.30545    0.44559  -7.418 1.19e-13 ***
+fish_groupfusilier                                 1.51909    0.45634   3.329 0.000872 ***
+fish_groupbreams                                  -1.44572    0.38828  -3.723 0.000197 ***
+fish_groupcleaner_wrasse                          -1.66141    0.38916  -4.269 1.96e-05 ***
+fish_groupthicklip_wrasse                         -2.63665    0.41226  -6.396 1.60e-10 ***
+fish_groupred_breast_wrasse                       -2.26504    0.40562  -5.584 2.35e-08 ***
+fish_groupslingjaw                                -3.10426    0.43273  -7.174 7.30e-13 ***
+fish_groupsnapper                                 -1.51989    0.39768  -3.822 0.000132 ***
+fish_grouptrevally                                -2.51080    0.41012  -6.122 9.23e-10 ***
+fish_groupemperorfish                             -3.50662    0.46139  -7.600 2.96e-14 ***
+fish_groupgrouper                                  0.35474    0.35977   0.986 0.324123    
+method360 View:fish_grouprabbitfish               -0.25277    0.29916  -0.845 0.398135    
+methodPan:fish_grouprabbitfish                    -0.03952    0.28035  -0.141 0.887910    
+methodInteractive 360:fish_grouprabbitfish        -0.22730    0.26222  -0.867 0.386033    
+method360 View:fish_groupbutterflyfish            -0.43821    0.28365  -1.545 0.122380    
+methodPan:fish_groupbutterflyfish                 -0.47519    0.27334  -1.738 0.082127 .  
+methodInteractive 360:fish_groupbutterflyfish     -1.01757    0.26382  -3.857 0.000115 ***
+method360 View:fish_groupangelfish                -0.10852    0.48544  -0.224 0.823098    
+methodPan:fish_groupangelfish                     -0.21469    0.46966  -0.457 0.647587    
+methodInteractive 360:fish_groupangelfish         -0.59410    0.44324  -1.340 0.180129    
+method360 View:fish_groupfusilier                 -0.39366    0.52086  -0.756 0.449772    
+methodPan:fish_groupfusilier                      -0.72342    0.50557  -1.431 0.152454    
+methodInteractive 360:fish_groupfusilier          -0.91089    0.49832  -1.828 0.067561 .  
+method360 View:fish_groupbreams                   -0.02409    0.33719  -0.071 0.943047    
+methodPan:fish_groupbreams                        -0.91600    0.35286  -2.596 0.009432 ** 
+methodInteractive 360:fish_groupbreams            -0.90992    0.32204  -2.826 0.004721 ** 
+method360 View:fish_groupcleaner_wrasse           -1.65534    0.54131  -3.058 0.002228 ** 
+methodPan:fish_groupcleaner_wrasse                -2.44528    0.65294  -3.745 0.000180 ***
+methodInteractive 360:fish_groupcleaner_wrasse    -2.48750    0.53858  -4.619 3.86e-06 ***
+method360 View:fish_groupthicklip_wrasse          -0.17325    0.49661  -0.349 0.727197    
+methodPan:fish_groupthicklip_wrasse                0.04244    0.43516   0.098 0.922310    
+methodInteractive 360:fish_groupthicklip_wrasse   -0.85628    0.46948  -1.824 0.068169 .  
+method360 View:fish_groupred_breast_wrasse        -0.43913    0.44204  -0.993 0.320496    
+methodPan:fish_groupred_breast_wrasse             -0.06456    0.38058  -0.170 0.865289    
+methodInteractive 360:fish_groupred_breast_wrasse -0.43909    0.36419  -1.206 0.227948    
+method360 View:fish_groupslingjaw                  0.38596    0.44416   0.869 0.384873    
+methodPan:fish_groupslingjaw                       0.00569    0.46478   0.012 0.990232    
+methodInteractive 360:fish_groupslingjaw          -0.71198    0.47254  -1.507 0.131890    
+method360 View:fish_groupsnapper                  -0.79788    0.35492  -2.248 0.024575 *  
+methodPan:fish_groupsnapper                       -0.56023    0.33077  -1.694 0.090317 .  
+methodInteractive 360:fish_groupsnapper           -0.46174    0.30346  -1.522 0.128117    
+method360 View:fish_grouptrevally                  0.75266    0.35877   2.098 0.035914 *  
+methodPan:fish_grouptrevally                       0.34510    0.35604   0.969 0.332406    
+methodInteractive 360:fish_grouptrevally           0.12987    0.33056   0.393 0.694403    
+method360 View:fish_groupemperorfish              -1.29939    0.80448  -1.615 0.106267    
+methodPan:fish_groupemperorfish                   -1.50808    0.80150  -1.882 0.059895 .  
+methodInteractive 360:fish_groupemperorfish       -2.10594    0.79942  -2.634 0.008430 ** 
+method360 View:fish_groupgrouper                  -1.64715    0.33884  -4.861 1.17e-06 ***
+methodPan:fish_groupgrouper                       -0.75026    0.27837  -2.695 0.007035 ** 
+methodInteractive 360:fish_groupgrouper           -1.16244    0.26573  -4.374 1.22e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Dispersion model:
+                                Estimate Std. Error z value Pr(>|z|)    
+(Intercept)                      0.83580    0.09594   8.711   <2e-16 ***
+I(fish_group == "fusilier")TRUE -2.20144    0.21361 -10.306   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1

@@ -1,0 +1,520 @@
+
+### CONVERGENCE AND RESIDUAL DIAGNOSTICS ###
+# A tibble: 72 × 11
+   role        model                                     AIC convergence positive_hessian singular
+   <chr>       <chr>                                   <dbl>       <int> <lgl>            <lgl>   
+ 1 primary     abundance                               1922.           0 TRUE             FALSE   
+ 2 primary     damsel                                  2620.           0 TRUE             FALSE   
+ 3 primary     taxon_angelfish                          243.           0 TRUE             FALSE   
+ 4 primary     taxon_breams                             563.           0 TRUE             FALSE   
+ 5 primary     taxon_butterflyfish                      853.           0 TRUE             FALSE   
+ 6 primary     taxon_cleaner_wrasse                     344.           0 TRUE             FALSE   
+ 7 primary     taxon_emperorfish                        167.           0 TRUE             FALSE   
+ 8 primary     taxon_fusilier                          1251.           0 TRUE             FALSE   
+ 9 primary     taxon_grouper                            776.           0 TRUE             FALSE   
+10 primary     taxon_parrotfish                         838.           0 TRUE             FALSE   
+11 primary     taxon_rabbitfish                         854.           0 TRUE             FALSE   
+12 primary     taxon_red_breast_wrasse                  331.           0 TRUE             FALSE   
+13 primary     taxon_slingjaw                           267.           0 TRUE             FALSE   
+14 primary     taxon_snapper                            555.           0 TRUE             FALSE   
+15 primary     taxon_thicklip_wrasse                    288.           0 TRUE             FALSE   
+16 primary     taxon_trevally                           454.           0 TRUE             FALSE   
+17 candidate   abundance_pois                          7640.           0 TRUE             FALSE   
+18 candidate   abundance_nb1                           2014.           0 TRUE             FALSE   
+19 candidate   damsel_pois                            41966.           0 TRUE             FALSE   
+20 candidate   damsel_nb1                              2753.           0 TRUE             FALSE   
+21 candidate   damsel_nb2                              2643.           0 TRUE             FALSE   
+22 candidate   damsel_nosite                           2641.           0 TRUE             FALSE   
+23 candidate   damsel_zi                               2629.           0 TRUE             FALSE   
+24 candidate   damsel_disp                             2639.           0 TRUE             FALSE   
+25 candidate   damsel_zidisp                           2620.           0 TRUE             FALSE   
+26 candidate   taxon_angelfish_NB2_site                 245.           0 TRUE             FALSE   
+27 candidate   taxon_breams_NB2_site                    563.           0 TRUE             FALSE   
+28 candidate   taxon_cleaner_wrasse_NB2_site            346.           0 TRUE             TRUE    
+29 candidate   taxon_thicklip_wrasse_NB2_site           291.           0 TRUE             FALSE   
+30 candidate   taxon_red_breast_wrasse_NB2_site         333.           1 TRUE             FALSE   
+31 candidate   taxon_slingjaw_NB2_site                   NA            0 FALSE            TRUE    
+32 candidate   taxon_emperorfish_NB2_site               170.           0 TRUE             TRUE    
+33 candidate   taxon_grouper_NB2_site                   777.           0 TRUE             FALSE   
+34 candidate   taxon_parrotfish_NB2_survey              847.           0 TRUE             FALSE   
+35 candidate   taxon_rabbitfish_NB2_survey              855.           0 TRUE             FALSE   
+36 candidate   taxon_butterflyfish_NB2_survey           852.           0 TRUE             FALSE   
+37 candidate   taxon_angelfish_NB2_survey               247.           0 TRUE             FALSE   
+38 candidate   taxon_fusilier_NB2_survey               1256.           0 TRUE             FALSE   
+39 candidate   taxon_thicklip_wrasse_NB2_survey          NA            0 FALSE            FALSE   
+40 candidate   taxon_red_breast_wrasse_NB2_survey       346.           0 TRUE             FALSE   
+41 candidate   taxon_slingjaw_NB2_survey                269.           0 TRUE             FALSE   
+42 candidate   taxon_snapper_NB2_survey                 567.           0 TRUE             FALSE   
+43 candidate   taxon_trevally_NB2_survey                460.           0 TRUE             FALSE   
+44 candidate   taxon_emperorfish_NB2_survey             168.           0 TRUE             FALSE   
+45 candidate   taxon_parrotfish_Poisson_site            840.           0 TRUE             FALSE   
+46 candidate   taxon_rabbitfish_Poisson_site           1071.           0 TRUE             FALSE   
+47 candidate   taxon_butterflyfish_Poisson_site         874.           0 TRUE             FALSE   
+48 candidate   taxon_fusilier_Poisson_site             8206.           0 TRUE             FALSE   
+49 candidate   taxon_breams_Poisson_site                881.           0 TRUE             FALSE   
+50 candidate   taxon_cleaner_wrasse_Poisson_site        354.           0 TRUE             TRUE    
+51 candidate   taxon_thicklip_wrasse_Poisson_site       289.           0 TRUE             FALSE   
+52 candidate   taxon_slingjaw_Poisson_site              269.           0 TRUE             TRUE    
+53 candidate   taxon_snapper_Poisson_site               921.           0 TRUE             FALSE   
+54 candidate   taxon_trevally_Poisson_site              532.           0 TRUE             FALSE   
+55 candidate   taxon_emperorfish_Poisson_site           169.           0 TRUE             TRUE    
+56 candidate   taxon_grouper_Poisson_site               796.           0 TRUE             FALSE   
+57 candidate   taxon_parrotfish_Poisson_survey          849.           0 TRUE             FALSE   
+58 candidate   taxon_rabbitfish_Poisson_survey         1072.           0 TRUE             FALSE   
+59 candidate   taxon_butterflyfish_Poisson_survey       873.           0 TRUE             FALSE   
+60 candidate   taxon_angelfish_Poisson_survey           246.           0 TRUE             FALSE   
+61 candidate   taxon_fusilier_Poisson_survey           8210.           0 TRUE             FALSE   
+62 candidate   taxon_breams_Poisson_survey              881.           0 TRUE             FALSE   
+63 candidate   taxon_cleaner_wrasse_Poisson_survey      352.           0 TRUE             FALSE   
+64 candidate   taxon_red_breast_wrasse_Poisson_survey   344.           0 TRUE             FALSE   
+65 candidate   taxon_snapper_Poisson_survey             932.           0 TRUE             FALSE   
+66 candidate   taxon_trevally_Poisson_survey            538.           0 TRUE             FALSE   
+67 candidate   taxon_grouper_Poisson_survey             796.           0 TRUE             FALSE   
+68 sensitivity abundance_rep                           1921.           0 TRUE             FALSE   
+69 sensitivity abundance_no_fusilier                   1566.           0 TRUE             FALSE   
+70 sensitivity abundance_complete                      1765.           0 TRUE             FALSE   
+71 sensitivity damsel_rep                              2617.           0 TRUE             FALSE   
+72 sensitivity taxon_combined                          8013.           0 TRUE             FALSE   
+   uniformity_p dispersion_ratio dispersion_p zero_ratio zero_inflation_p
+          <dbl>            <dbl>        <dbl>      <dbl>            <dbl>
+ 1     5.88e- 2           0.571         0.216      1.44             0.362
+ 2     2.31e- 1           1.27          0.414      1.12             0.988
+ 3     6.74e- 1           1.00          0.924      1.01             0.76 
+ 4     3.21e- 1           1.06          0.588      0.987            0.812
+ 5     8.26e- 1           0.977         0.986      1.30             0.038
+ 6     5.11e- 3           0.829         0.878      1.01             0.72 
+ 7     9.77e- 1           1.14          0.588      0.996            0.894
+ 8     1.43e- 1           0.0662        0.034      1.08             0.122
+ 9     4.98e- 1           1.19          0.3        0.972            0.866
+10     6.21e- 2           0.973         0.984      1.12             0.44 
+11     5.19e- 2           0.860         0.892      1.14             0.06 
+12     4.60e- 1           0.916         0.744      0.968            0.474
+13     7.48e- 1           1.01          0.898      0.999            1    
+14     4.10e- 1           0.247         0.6        1.00             1    
+15     7.91e- 1           1.09          0.588      0.990            0.844
+16     3.59e- 2           0.937         0.824      1.02             0.692
+17     1.84e-23           1.41          0          4.27             0    
+18     3.89e- 7           1.54          0.002      0.636            0.146
+19     5.09e-27           1.68          0        Inf                0    
+20     1.60e- 5           2.68          0          0.907            1    
+21     7.94e- 3           2.14          0.04     167.               0    
+22     1.44e- 2           2.16          0.04     130.               0    
+23     2.95e- 2           2.42          0.016      1.01             1    
+24     4.25e- 2           1.70          0.138     41.7              0    
+25     2.47e- 1           1.34          0.376      1.12             0.986
+26     7.02e- 2           0.891         0.756      1.00             1    
+27     3.55e- 1           1.07          0.612      0.989            0.846
+28     5.11e- 3           0.829         0.878      1.01             0.72 
+29     9.09e- 1           1.06          0.678      1.00             1    
+30    NA                 NA            NA         NA               NA    
+31    NA                 NA            NA         NA               NA    
+32     7.01e- 1           1.13          0.612      0.987            0.518
+33     2.96e- 1           1.17          0.394      0.974            0.87 
+34     2.29e- 1           0.987         0.932      1.11             0.526
+35     9.13e- 1           0.831         0.994      1.14             0.032
+36     8.10e- 1           0.986         0.904      1.30             0.018
+37     1.46e- 1           0.914         0.846      0.988            0.65 
+38     4.32e- 1           0.0744        0.036      1.09             0.088
+39    NA                 NA            NA         NA               NA    
+40     5.96e- 2           0.916         0.756      0.961            0.354
+41     8.25e- 1           1.00          0.902      0.999            1    
+42     7.09e- 1           0.258         0.658      0.996            0.976
+43     8.42e- 1           0.891         0.856      1.01             0.87 
+44     7.01e- 1           1.13          0.612      0.987            0.518
+45     1.65e- 1           1.04          0.744      1.20             0.244
+46     2.68e- 3           1.34          0.002      1.43             0    
+47     1.14e- 1           1.26          0.086      1.55             0    
+48     3.62e-16           1.48          0          1.68             0    
+49     2.24e- 1           2.15          0          1.16             0    
+50     3.37e- 1           1.23          0.27       1.07             0.026
+51     9.58e- 1           1.06          0.698      1.000            1    
+52     7.48e- 1           1.01          0.898      0.999            1    
+53     1.01e- 1           1.11          0.2        1.15             0    
+54     1.31e- 1           1.34          0.016      1.10             0.002
+55     9.77e- 1           1.14          0.588      0.996            0.894
+56     3.17e- 1           1.48          0.004      1.07             0.54 
+57     5.46e- 1           1.05          0.654      1.18             0.272
+58     4.79e- 3           1.34          0.002      1.42             0    
+59     5.18e- 1           1.26          0.074      1.54             0    
+60     6.95e- 1           1.01          0.894      0.997            1    
+61     9.21e-17           1.48          0          1.67             0    
+62     1.22e- 1           2.14          0          1.16             0    
+63     3.37e- 1           1.23          0.27       1.07             0.026
+64     3.95e- 1           0.917         0.742      0.960            0.37 
+65     6.65e- 4           1.11          0.144      1.13             0    
+66     1.66e- 1           1.34          0.024      1.09             0.004
+67     8.21e- 1           1.49          0.002      1.06             0.626
+68     9.76e- 3           0.921         0.948      1.47             0.308
+69     3.53e- 1           0.698         0.502      2.72             0.002
+70     9.86e- 2           0.542         0.302      1.50             0.29 
+71     6.84e- 4           1.39          0.242      1.14             0.992
+72     3.47e- 4           0.303         0.636      1.02             0.11 
+
+### TAXON MODEL SELECTION ###
+# A tibble: 56 × 13
+   fish_group        candidate      selected   AIC delta_AIC convergence positive_hessian singular
+   <chr>             <chr>          <lgl>    <dbl>     <dbl>       <int> <lgl>            <lgl>   
+ 1 angelfish         Poisson_site   TRUE      243.     0               0 TRUE             FALSE   
+ 2 angelfish         NB2_site       FALSE     245.     1.37            0 TRUE             FALSE   
+ 3 angelfish         Poisson_survey FALSE     246.     2.67            0 TRUE             FALSE   
+ 4 angelfish         NB2_survey     FALSE     247.     4.16            0 TRUE             FALSE   
+ 5 breams            NB2_site       FALSE     563.     0               0 TRUE             FALSE   
+ 6 breams            NB2_survey     TRUE      563.     0.664           0 TRUE             FALSE   
+ 7 breams            Poisson_survey FALSE     881.   319.              0 TRUE             FALSE   
+ 8 breams            Poisson_site   FALSE     881.   319.              0 TRUE             FALSE   
+ 9 butterflyfish     NB2_survey     FALSE     852.     0               0 TRUE             FALSE   
+10 butterflyfish     NB2_site       TRUE      853.     1.20            0 TRUE             FALSE   
+11 butterflyfish     Poisson_survey FALSE     873.    20.7             0 TRUE             FALSE   
+12 butterflyfish     Poisson_site   FALSE     874.    21.9             0 TRUE             FALSE   
+13 cleaner_wrasse    NB2_survey     TRUE      344.     0               0 TRUE             FALSE   
+14 cleaner_wrasse    NB2_site       FALSE     346.     2.00            0 TRUE             TRUE    
+15 cleaner_wrasse    Poisson_survey FALSE     352.     7.62            0 TRUE             FALSE   
+16 cleaner_wrasse    Poisson_site   FALSE     354.     9.62            0 TRUE             TRUE    
+17 emperorfish       Poisson_survey TRUE      167.     0               0 TRUE             FALSE   
+18 emperorfish       NB2_survey     FALSE     168.     1.19            0 TRUE             FALSE   
+19 emperorfish       Poisson_site   FALSE     169.     2.00            0 TRUE             TRUE    
+20 emperorfish       NB2_site       FALSE     170.     3.19            0 TRUE             TRUE    
+21 fusilier          NB2_site       TRUE     1251.     0               0 TRUE             FALSE   
+22 fusilier          NB2_survey     FALSE    1256.     5.05            0 TRUE             FALSE   
+23 fusilier          Poisson_site   FALSE    8206.  6955.              0 TRUE             FALSE   
+24 fusilier          Poisson_survey FALSE    8210.  6959.              0 TRUE             FALSE   
+25 grouper           NB2_survey     TRUE      776.     0               0 TRUE             FALSE   
+26 grouper           NB2_site       FALSE     777.     0.277           0 TRUE             FALSE   
+27 grouper           Poisson_survey FALSE     796.    19.6             0 TRUE             FALSE   
+28 grouper           Poisson_site   FALSE     796.    19.8             0 TRUE             FALSE   
+29 parrotfish        NB2_site       TRUE      838.     0               0 TRUE             FALSE   
+30 parrotfish        Poisson_site   FALSE     840.     2.01            0 TRUE             FALSE   
+31 parrotfish        NB2_survey     FALSE     847.     8.71            0 TRUE             FALSE   
+32 parrotfish        Poisson_survey FALSE     849.    10.6             0 TRUE             FALSE   
+33 rabbitfish        NB2_site       TRUE      854.     0               0 TRUE             FALSE   
+34 rabbitfish        NB2_survey     FALSE     855.     1.14            0 TRUE             FALSE   
+35 rabbitfish        Poisson_site   FALSE    1071.   217.              0 TRUE             FALSE   
+36 rabbitfish        Poisson_survey FALSE    1072.   218.              0 TRUE             FALSE   
+37 red_breast_wrasse Poisson_site   TRUE      331.     0               0 TRUE             FALSE   
+38 red_breast_wrasse Poisson_survey FALSE     344.    12.9             0 TRUE             FALSE   
+39 red_breast_wrasse NB2_survey     FALSE     346.    14.9             0 TRUE             FALSE   
+40 red_breast_wrasse NB2_site       FALSE     333.    NA               1 TRUE             FALSE   
+41 slingjaw          Poisson_survey TRUE      267.     0               0 TRUE             FALSE   
+42 slingjaw          NB2_survey     FALSE     269.     2.00            0 TRUE             FALSE   
+43 slingjaw          Poisson_site   FALSE     269.     2.00            0 TRUE             TRUE    
+44 slingjaw          NB2_site       FALSE      NA     NA               0 FALSE            TRUE    
+45 snapper           NB2_site       TRUE      555.     0               0 TRUE             FALSE   
+46 snapper           NB2_survey     FALSE     567.    12.1             0 TRUE             FALSE   
+47 snapper           Poisson_site   FALSE     921.   366.              0 TRUE             FALSE   
+48 snapper           Poisson_survey FALSE     932.   377.              0 TRUE             FALSE   
+49 thicklip_wrasse   Poisson_survey TRUE      288.     0               0 TRUE             FALSE   
+50 thicklip_wrasse   Poisson_site   FALSE     289.     1.67            0 TRUE             FALSE   
+51 thicklip_wrasse   NB2_site       FALSE     291.     3.67            0 TRUE             FALSE   
+52 thicklip_wrasse   NB2_survey     FALSE      NA     NA               0 FALSE            FALSE   
+53 trevally          NB2_site       TRUE      454.     0               0 TRUE             FALSE   
+54 trevally          NB2_survey     FALSE     460.     6.22            0 TRUE             FALSE   
+55 trevally          Poisson_site   FALSE     532.    78.1             0 TRUE             FALSE   
+56 trevally          Poisson_survey FALSE     538.    83.9             0 TRUE             FALSE   
+   uniformity_p dispersion_ratio dispersion_p zero_ratio zero_inflation_p
+          <dbl>            <dbl>        <dbl>      <dbl>            <dbl>
+ 1     6.74e- 1           1.00          0.924      1.01             0.76 
+ 2     7.02e- 2           0.891         0.756      1.00             1    
+ 3     6.95e- 1           1.01          0.894      0.997            1    
+ 4     1.46e- 1           0.914         0.846      0.988            0.65 
+ 5     3.55e- 1           1.07          0.612      0.989            0.846
+ 6     3.21e- 1           1.06          0.588      0.987            0.812
+ 7     1.22e- 1           2.14          0          1.16             0    
+ 8     2.24e- 1           2.15          0          1.16             0    
+ 9     8.10e- 1           0.986         0.904      1.30             0.018
+10     8.26e- 1           0.977         0.986      1.30             0.038
+11     5.18e- 1           1.26          0.074      1.54             0    
+12     1.14e- 1           1.26          0.086      1.55             0    
+13     5.11e- 3           0.829         0.878      1.01             0.72 
+14     5.11e- 3           0.829         0.878      1.01             0.72 
+15     3.37e- 1           1.23          0.27       1.07             0.026
+16     3.37e- 1           1.23          0.27       1.07             0.026
+17     9.77e- 1           1.14          0.588      0.996            0.894
+18     7.01e- 1           1.13          0.612      0.987            0.518
+19     9.77e- 1           1.14          0.588      0.996            0.894
+20     7.01e- 1           1.13          0.612      0.987            0.518
+21     1.43e- 1           0.0662        0.034      1.08             0.122
+22     4.32e- 1           0.0744        0.036      1.09             0.088
+23     3.62e-16           1.48          0          1.68             0    
+24     9.21e-17           1.48          0          1.67             0    
+25     4.98e- 1           1.19          0.3        0.972            0.866
+26     2.96e- 1           1.17          0.394      0.974            0.87 
+27     8.21e- 1           1.49          0.002      1.06             0.626
+28     3.17e- 1           1.48          0.004      1.07             0.54 
+29     6.21e- 2           0.973         0.984      1.12             0.44 
+30     1.65e- 1           1.04          0.744      1.20             0.244
+31     2.29e- 1           0.987         0.932      1.11             0.526
+32     5.46e- 1           1.05          0.654      1.18             0.272
+33     5.19e- 2           0.860         0.892      1.14             0.06 
+34     9.13e- 1           0.831         0.994      1.14             0.032
+35     2.68e- 3           1.34          0.002      1.43             0    
+36     4.79e- 3           1.34          0.002      1.42             0    
+37     4.60e- 1           0.916         0.744      0.968            0.474
+38     3.95e- 1           0.917         0.742      0.960            0.37 
+39     5.96e- 2           0.916         0.756      0.961            0.354
+40    NA                 NA            NA         NA               NA    
+41     7.48e- 1           1.01          0.898      0.999            1    
+42     8.25e- 1           1.00          0.902      0.999            1    
+43     7.48e- 1           1.01          0.898      0.999            1    
+44    NA                 NA            NA         NA               NA    
+45     4.10e- 1           0.247         0.6        1.00             1    
+46     7.09e- 1           0.258         0.658      0.996            0.976
+47     1.01e- 1           1.11          0.2        1.15             0    
+48     6.65e- 4           1.11          0.144      1.13             0    
+49     7.91e- 1           1.09          0.588      0.990            0.844
+50     9.58e- 1           1.06          0.698      1.000            1    
+51     9.09e- 1           1.06          0.678      1.00             1    
+52    NA                 NA            NA         NA               NA    
+53     3.59e- 2           0.937         0.824      1.02             0.692
+54     8.42e- 1           0.891         0.856      1.01             0.87 
+55     1.31e- 1           1.34          0.016      1.10             0.002
+56     1.66e- 1           1.34          0.024      1.09             0.004
+
+### PRIMARY MODEL COLLINEARITY ###
+
+--- abundance ---
+# Check for Multicollinearity
+
+Low Correlation
+
+         Term  VIF   VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+       method 1.00 [1.00, 1.02]     1.00      1.00     [0.98, 1.00]
+      depth_m 1.13 [1.03, 1.23]     1.06      0.89     [0.81, 0.97]
+ visibility_m 1.13 [1.03, 1.23]     1.06      0.89     [0.82, 0.97]
+
+--- damsel ---
+# Check for Multicollinearity
+
+* conditional component:
+
+Low Correlation
+
+         Term  VIF   VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+       method 1.00 [1.00, 1.02]     1.00      1.00     [0.98, 1.00]
+      depth_m 1.17 [1.06, 1.29]     1.08      0.85     [0.77, 0.95]
+ visibility_m 1.18 [1.06, 1.30]     1.08      0.85     [0.77, 0.95]
+
+### PRIMARY MODEL OUTLIER TESTS ###
+
+--- abundance ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.00 0.01
+sample estimates:
+outlier frequency (expected: 0.00185 ) 
+                                     0 
+
+
+--- damsel ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 1, observations = 190, p-value = 0.56
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000000000 0.008026316
+sample estimates:
+outlier frequency (expected: 0.00163157894736842 ) 
+                                       0.005263158 
+
+
+--- taxon_angelfish ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000 0.005
+sample estimates:
+outlier frequency (expected: 3e-04 ) 
+                                   0 
+
+
+--- taxon_breams ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000 0.005
+sample estimates:
+outlier frequency (expected: 0.00085 ) 
+                                     0 
+
+
+--- taxon_butterflyfish ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000000 0.007625
+sample estimates:
+outlier frequency (expected: 0.001 ) 
+                                   0 
+
+
+--- taxon_cleaner_wrasse ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000 0.005
+sample estimates:
+outlier frequency (expected: 5e-04 ) 
+                                   0 
+
+
+--- taxon_emperorfish ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000 0.005
+sample estimates:
+outlier frequency (expected: 0.00035 ) 
+                                     0 
+
+
+--- taxon_fusilier ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000000 0.007625
+sample estimates:
+outlier frequency (expected: 0.0017 ) 
+                                    0 
+
+
+--- taxon_grouper ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000 0.005
+sample estimates:
+outlier frequency (expected: 0.00105 ) 
+                                     0 
+
+
+--- taxon_parrotfish ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 195, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000000000 0.005128205
+sample estimates:
+outlier frequency (expected: 0.000923076923076923 ) 
+                                                  0 
+
+
+--- taxon_rabbitfish ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000 0.005
+sample estimates:
+outlier frequency (expected: 0.0013 ) 
+                                    0 
+
+
+--- taxon_red_breast_wrasse ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 195, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000000000 0.005128205
+sample estimates:
+outlier frequency (expected: 0.000769230769230769 ) 
+                                                  0 
+
+
+--- taxon_slingjaw ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000 0.005
+sample estimates:
+outlier frequency (expected: 0.00045 ) 
+                                     0 
+
+
+--- taxon_snapper ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 195, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000000000 0.005128205
+sample estimates:
+outlier frequency (expected: 0.000717948717948718 ) 
+                                                  0 
+
+
+--- taxon_thicklip_wrasse ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000 0.005
+sample estimates:
+outlier frequency (expected: 0.00055 ) 
+                                     0 
+
+
+--- taxon_trevally ---
+
+	DHARMa bootstrapped outlier test
+
+data:  residuals_primary[[model_name]]
+outliers at both margin(s) = 0, observations = 200, p-value = 1
+alternative hypothesis: two.sided
+95 percent confidence interval:
+ 0.000 0.005
+sample estimates:
+outlier frequency (expected: 0.001 ) 
+                                   0 
+

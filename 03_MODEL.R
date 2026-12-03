@@ -22,7 +22,7 @@ community_perm <- how(nperm = 9999, blocks = community_data$survey_code)
 
 #### B. Taxon model data ####
 
-# Eligibility and occurrence criteria established in EXPLORE.
+# Eligibility and estimability criteria established in EXPLORE.
 taxon_data <- fish_long %>%
   filter(!is.na(abundance)) %>%
   semi_join(filter(taxon_eligibility, eligible), by = "fish_group") %>%
@@ -178,95 +178,145 @@ community_nmds <- metaMDS(
 
 ### 05. TAXON-SPECIFIC ABUNDANCE ####
 
-#### A. Candidate distributions ####
+#### A. Candidate models ####
 
-m_taxon_pois <- glmmTMB(
-  abundance ~ method * fish_group + depth_m + visibility_m +
+# Compare Poisson and NB2 distributions with alternative random effects.
+# Environmental covariates omitted given the matched survey design.
+
+taxon_groups <- split(taxon_data_estimable,
+                      taxon_data_estimable$fish_group, drop = TRUE)
+
+fit_taxon <- function(dat, distribution, include_site) {
+  model_formula <- if (include_site) {
+    abundance ~ method + (1 | site) + (1 | survey_code)
+  } else {
+    abundance ~ method + (1 | survey_code)
+  }
+  
+  glmmTMB(model_formula, data = dat,
+          family = switch(distribution, poisson = poisson(), nbinom2 = nbinom2()))
+}
+
+m_taxon_candidates <- list(
+  NB2_site = map(taxon_groups, fit_taxon, distribution = "nbinom2", include_site = TRUE),
+  NB2_survey = map(taxon_groups, fit_taxon, distribution = "nbinom2", include_site = FALSE),
+  Poisson_site = map(taxon_groups, fit_taxon, distribution = "poisson", include_site = TRUE),
+  Poisson_survey = map(taxon_groups, fit_taxon, distribution = "poisson", include_site = FALSE)
+)
+
+#### B. Primary models ####
+
+# Selected based on convergence, residual adequacy, AIC and parsimony,
+# independently of method contrast significance (decision log, 2026-12-03).
+
+taxon_specs <- tribble(
+  ~fish_group,         ~model,
+  "angelfish",         "Poisson_site",
+  "breams",            "NB2_survey",
+  "butterflyfish",     "NB2_site",
+  "cleaner_wrasse",    "NB2_survey",
+  "emperorfish",       "Poisson_survey",
+  "fusilier",          "NB2_site",
+  "grouper",           "NB2_survey",
+  "parrotfish",        "NB2_site",
+  "rabbitfish",        "NB2_site",
+  "red_breast_wrasse", "Poisson_site",
+  "slingjaw",          "Poisson_survey",
+  "snapper",           "NB2_site",
+  "thicklip_wrasse",   "Poisson_survey",
+  "trevally",          "NB2_site"
+)
+
+# Reassess specifications if taxonomic eligibility changes.
+if (!setequal(taxon_specs$fish_group, names(taxon_groups))) {
+  stop("Taxon eligibility has changed. Review taxon model specifications.")
+}
+
+m_taxon <- map2(
+  taxon_specs$fish_group, taxon_specs$model,
+  ~m_taxon_candidates[[.y]][[.x]]
+) %>%
+  set_names(taxon_specs$fish_group)
+
+#### C. Combined model sensitivity ####
+
+# Assess robustness to shared estimation across fish groups.
+# Separate dispersion accommodates highly variable fusilier abundance.
+
+m_taxon_combined <- glmmTMB(
+  abundance ~ method * fish_group +
     (1 | site) + (1 | survey_code) +
     (1 | survey_code:fish_group) + (1 | observation_id),
-  family = poisson, data = taxon_data
+  dispformula = ~I(fish_group == "fusilier"),
+  family = nbinom2(), data = taxon_data_estimable
 )
-
-m_taxon_nb1 <- update(m_taxon_pois, family = nbinom1())
-m_taxon_nb2 <- update(m_taxon_pois, family = nbinom2())
-
-#### B. Statistical estimability ####
-
-# Entirely zero method-group combinations produce unreliable estimates.
-# Retain excluded groups in descriptive occurrence and detection analyses.
-
-m_taxon_estimable <- update(m_taxon_nb2, data = taxon_data_estimable)
-
-#### C. Alternative dispersion structures ####
-
-m_taxon_disp_group <- update(m_taxon_estimable, dispformula = ~fish_group)
-m_taxon_disp_method <- update(m_taxon_estimable, dispformula = ~method)
-m_taxon_disp_both <- update(m_taxon_estimable, dispformula = ~fish_group + method)
-
-# Assess whether schooling fusiliers require a distinct dispersion parameter.
-m_taxon_disp_fusilier <- update(
-  m_taxon_estimable, dispformula = ~I(fish_group == "fusilier")
-)
-
-#### D. Primary model ####
-
-# Provisional selection based on estimability and candidate comparisons.
-# Retain fusiliers while accommodating their greater abundance variability.
-
-m_taxon <- m_taxon_disp_fusilier
 
 
 ### 06. MODEL DIAGNOSTICS ####
 
 #### A. Model collections ####
 
-primary_glms <- list(
-  abundance = m_abundance,
-  damsel = m_damsel,
-  taxon = m_taxon
+primary_glms <- c(
+  list(abundance = m_abundance, damsel = m_damsel),
+  set_names(m_taxon, paste0("taxon_", names(m_taxon)))
 )
 
-candidate_glms <- list(
-  abundance_pois = m_abundance_pois,
-  abundance_nb1 = m_abundance_nb1,
-  damsel_pois = m_damsel_pois,
-  damsel_nb1 = m_damsel_nb1,
-  damsel_nb2 = m_damsel_nb2,
-  damsel_nosite = m_damsel_nosite,
-  damsel_zi = m_damsel_zi,
-  damsel_disp = m_damsel_disp,
-  damsel_zidisp = m_damsel_zidisp,
-  taxon_pois = m_taxon_pois,
-  taxon_nb1 = m_taxon_nb1,
-  taxon_nb2 = m_taxon_nb2,
-  taxon_estimable = m_taxon_estimable,
-  taxon_disp_group = m_taxon_disp_group,
-  taxon_disp_method = m_taxon_disp_method,
-  taxon_disp_both = m_taxon_disp_both
+# Flatten taxon candidates for shared diagnostics.
+# Selected fits are excluded from the candidate collection to avoid duplication.
+
+taxon_candidate_glms <- imap(m_taxon_candidates, function(models, model_name) {
+  set_names(models, paste("taxon", names(models), model_name, sep = "_"))
+}) %>%
+  flatten()
+
+taxon_candidate_glms <- taxon_candidate_glms[
+  !names(taxon_candidate_glms) %in%
+    paste("taxon", taxon_specs$fish_group, taxon_specs$model, sep = "_")
+]
+
+candidate_glms <- c(
+  list(
+    abundance_pois = m_abundance_pois,
+    abundance_nb1 = m_abundance_nb1,
+    damsel_pois = m_damsel_pois,
+    damsel_nb1 = m_damsel_nb1,
+    damsel_nb2 = m_damsel_nb2,
+    damsel_nosite = m_damsel_nosite,
+    damsel_zi = m_damsel_zi,
+    damsel_disp = m_damsel_disp,
+    damsel_zidisp = m_damsel_zidisp
+  ),
+  taxon_candidate_glms
 )
 
 sensitivity_glms <- list(
   abundance_rep = m_abundance_rep,
   abundance_no_fusilier = m_abundance_no_fusilier,
   abundance_complete = m_abundance_complete,
-  damsel_rep = m_damsel_rep
+  damsel_rep = m_damsel_rep,
+  taxon_combined = m_taxon_combined
 )
 
 #### B. Convergence and singularity ####
 
+check_model <- function(x) {
+  tibble(
+    AIC = AIC(x),
+    convergence = x$fit$convergence,
+    positive_hessian = x$sdr$pdHess,
+    singular = performance::check_singularity(x)
+  )
+}
+
 model_checks <- map_dfr(
-  c(primary_glms, candidate_glms, sensitivity_glms),
-  function(x) {
-    tibble(
-      AIC = AIC(x),
-      convergence = x$fit$convergence,
-      positive_hessian = x$sdr$pdHess,
-      singular = performance::check_singularity(x)
-    )
-  }, .id = "model"
+  list(primary = primary_glms,
+       candidate = candidate_glms,
+       sensitivity = sensitivity_glms),
+  ~map_dfr(.x, check_model, .id = "model"),
+  .id = "role"
 )
 
-# Exclude invalid fits from residual simulation and formal inference.
+# Exclude numerically invalid fits from residual simulation and inference.
 valid_models <- model_checks %>%
   filter(convergence == 0, positive_hessian) %>%
   pull(model)
@@ -288,32 +338,69 @@ residuals_sensitivity <- map(
   simulateResiduals, n = 1000
 )
 
-#### D. Numerical diagnostics ####
+#### D. Numerical residual diagnostics ####
 
-model_diagnostics <- capture.output({
+check_residuals <- function(res) {
+  dispersion <- testDispersion(res, plot = FALSE)
+  zeros <- testZeroInflation(res, plot = FALSE)
   
-  cat("\n### CONVERGENCE AND SINGULARITY ###\n")
-  print(model_checks, n = Inf, width = Inf)
+  tibble(
+    uniformity_p = testUniformity(res, plot = FALSE)$p.value,
+    dispersion_ratio = unname(dispersion$statistic),
+    dispersion_p = dispersion$p.value,
+    zero_ratio = unname(zeros$statistic),
+    zero_inflation_p = zeros$p.value
+  )
+}
+
+residual_checks <- map_dfr(
+  c(residuals_primary, residuals_candidates, residuals_sensitivity),
+  check_residuals, .id = "model"
+)
+
+model_diagnostics <- model_checks %>%
+  left_join(residual_checks, by = "model")
+
+#### E. Taxon model selection summary ####
+
+taxon_selection <- imap_dfr(m_taxon_candidates, function(models, model_name) {
+  map_dfr(models, check_model, .id = "fish_group") %>%
+    mutate(candidate = model_name)
+}) %>%
+  left_join(rename(taxon_specs, selected_model = model), by = "fish_group") %>%
+  mutate(
+    selected = candidate == selected_model,
+    model = if_else(selected, paste0("taxon_", fish_group),
+                    paste("taxon", fish_group, candidate, sep = "_")),
+    valid = convergence == 0 & positive_hessian & is.finite(AIC)
+  ) %>%
+  group_by(fish_group) %>%
+  mutate(delta_AIC = if (any(valid)) {
+    if_else(valid, AIC - min(AIC[valid]), NA_real_)
+  } else NA_real_) %>%
+  ungroup() %>%
+  left_join(residual_checks, by = "model") %>%
+  select(fish_group, candidate, selected, AIC, delta_AIC,
+         convergence, positive_hessian, singular,
+         uniformity_p, dispersion_ratio, dispersion_p,
+         zero_ratio, zero_inflation_p) %>%
+  arrange(fish_group, delta_AIC)
+
+#### F. Numerical diagnostic summaries ####
+
+diagnostic_summaries <- capture.output({
+  
+  cat("\n### CONVERGENCE AND RESIDUAL DIAGNOSTICS ###\n")
+  print(model_diagnostics, n = Inf, width = Inf)
+  
+  cat("\n### TAXON MODEL SELECTION ###\n")
+  print(taxon_selection, n = Inf, width = Inf)
   
   cat("\n### PRIMARY MODEL COLLINEARITY ###\n")
   
-  for (model_name in intersect(names(primary_glms), valid_models)) {
+  for (model_name in intersect(c("abundance", "damsel"), valid_models)) {
     cat("\n---", model_name, "---\n")
     print(performance::check_collinearity(primary_glms[[model_name]]))
-  }
-  
-  cat("\n### SIMULATED RESIDUAL DIAGNOSTICS ###\n")
-  
-  for (model_name in names(c(residuals_primary, residuals_candidates,
-                             residuals_sensitivity))) {
-    cat("\n---", model_name, "---\n")
-    
-    res <- c(residuals_primary, residuals_candidates,
-             residuals_sensitivity)[[model_name]]
-    
-    print(testUniformity(res, plot = FALSE))
-    print(testDispersion(res, plot = FALSE))
-    print(testZeroInflation(res, plot = FALSE))
   }
   
   cat("\n### PRIMARY MODEL OUTLIER TESTS ###\n")
@@ -326,7 +413,7 @@ model_diagnostics <- capture.output({
   
 })
 
-cat(model_diagnostics, sep = "\n")
+cat(diagnostic_summaries, sep = "\n")
 
 
 ### 07. MODEL SUMMARIES ####
@@ -408,24 +495,21 @@ model_summaries <- capture.output({
   cat("\n--- Taxon eligibility and estimability ---\n")
   print(taxon_eligibility, n = Inf, width = Inf)
   
-  cat("\n--- Candidate distributions: all eligible groups ---\n")
-  print(AIC(m_taxon_pois, m_taxon_nb1, m_taxon_nb2))
+  cat("\n--- Candidate model comparisons ---\n")
+  print(taxon_selection, n = Inf, width = Inf)
   
-  cat("\n--- Full eligible NB2 model ---\n")
-  print(summary(m_taxon_nb2))
+  cat("\n--- Selected model specifications ---\n")
+  print(taxon_specs, n = Inf)
   
-  cat("\n--- Dispersion candidates: estimable groups only ---\n")
-  print(AIC(m_taxon_estimable, m_taxon_disp_group,
-            m_taxon_disp_method, m_taxon_disp_both, m_taxon_disp_fusilier))
+  cat("\n--- Primary models ---\n")
   
-  cat("\n--- Common-dispersion model ---\n")
-  print(summary(m_taxon_estimable))
+  for (group in names(m_taxon)) {
+    cat("\n---", group, "---\n")
+    print(summary(m_taxon[[group]]))
+  }
   
-  cat("\n--- Primary model ---\n")
-  print(summary(m_taxon))
-  
-  cat("\n--- Hypothesis tests ---\n")
-  if ("taxon" %in% valid_models) print(drop1(m_taxon, test = "Chisq"))
+  cat("\n--- Combined model sensitivity ---\n")
+  print(summary(m_taxon_combined))
   
 })
 
@@ -437,12 +521,15 @@ cat(model_summaries, sep = "\n")
 #### A. Model fits ####
 
 saveRDS(
-  c(primary_glms, list(
+  list(
+    abundance = m_abundance,
+    damsel = m_damsel,
+    taxon = m_taxon,
     community = m_community,
     community_disp = community_disp,
     community_disp_test = community_disp_test,
     community_nmds = community_nmds
-  )),
+  ),
   file.path(fits_dir, "primary_models.rds")
 )
 
@@ -458,68 +545,39 @@ saveRDS(
 #### B. Numerical outputs ####
 
 writeLines(model_summaries, file.path(stats_dir, "model_summaries.txt"))
-writeLines(model_diagnostics, file.path(stats_dir, "model_diagnostics.txt"))
-write_csv(model_checks, file.path(stats_dir, "model_convergence.csv"))
+writeLines(diagnostic_summaries, file.path(stats_dir, "model_diagnostics.txt"))
 
-#### C. Primary model diagnostic plots ####
+write_csv(model_diagnostics, file.path(stats_dir, "model_diagnostics.csv"))
+write_csv(taxon_selection, file.path(stats_dir, "taxon_model_selection.csv"))
 
-pdf(file.path(plots_dir, "diagnostics", "primary_model_diagnostics.pdf"),
-    width = 10, height = 6)
+#### C. Diagnostic plots ####
 
-tryCatch({
+save_diagnostics <- function(residuals, filename, community = FALSE) {
+  pdf(file.path(plots_dir, "diagnostics", filename), width = 10, height = 6)
   
-  for (model_name in names(residuals_primary)) {
-    plot(residuals_primary[[model_name]], title = model_name)
-  }
-  
-  if ("taxon" %in% names(residuals_primary)) {
-    plotResiduals(residuals_primary$taxon,
-                  model.frame(m_taxon)$fish_group)
-    plotResiduals(residuals_primary$taxon,
-                  model.frame(m_taxon)$method)
-  }
-  
-  plot(community_disp)
-  stressplot(community_nmds)
-  
-}, finally = dev.off())
+  tryCatch({
+    for (model_name in names(residuals)) {
+      plot(residuals[[model_name]], title = model_name)
+    }
+    
+    if (community) {
+      plot(community_disp)
+      stressplot(community_nmds)
+    }
+  }, finally = dev.off())
+}
 
-#### D. Candidate model diagnostic plots ####
+save_diagnostics(residuals_primary, "primary_model_diagnostics.pdf", community = TRUE)
+save_diagnostics(residuals_candidates, "candidate_model_diagnostics.pdf")
+save_diagnostics(residuals_sensitivity, "sensitivity_model_diagnostics.pdf")
 
-pdf(file.path(plots_dir, "diagnostics", "candidate_model_diagnostics.pdf"),
-    width = 10, height = 6)
 
-tryCatch({
-  
-  for (model_name in names(residuals_candidates)) {
-    plot(residuals_candidates[[model_name]], title = model_name)
-  }
-  
-}, finally = dev.off())
+#### D. Environment cleanup ####
 
-#### E. Sensitivity model diagnostic plots ####
-
-pdf(file.path(plots_dir, "diagnostics", "sensitivity_model_diagnostics.pdf"),
-    width = 10, height = 6)
-
-tryCatch({
-  
-  for (model_name in names(residuals_sensitivity)) {
-    plot(residuals_sensitivity[[model_name]], title = model_name)
-  }
-  
-}, finally = dev.off())
-
-#### F. Session information ####
-
-writeLines(capture.output(sessionInfo()),
-           file.path(stats_dir, "session_info.txt"))
-
-#### G. Environment cleanup ####
-
-rm(primary_glms, candidate_glms, sensitivity_glms,
+rm(taxon_groups, taxon_candidate_glms,
+   primary_glms, candidate_glms, sensitivity_glms,
    residuals_primary, residuals_candidates, residuals_sensitivity,
-   model_summaries, model_diagnostics, valid_models, res, model_name)
+   residual_checks, model_summaries, diagnostic_summaries)
 
 cat("\nModel fitting and diagnostics complete. Outputs saved to:",
     analysis_dir, "\n")

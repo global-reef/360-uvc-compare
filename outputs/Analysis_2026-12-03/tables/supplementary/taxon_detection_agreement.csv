@@ -1,0 +1,70 @@
+Fish group,Method,Surveys,UVC occurrence,Video occurrence,Paired detection (%),Missed detections,Video-only detections,Pooled abundance ratio,Positive paired ratio,Median relative error (%)
+Parrotfish,360 View,39,39,26,66.7,13,0,0.42,0.52,-75
+Parrotfish,Pan,39,39,30,76.9,9,0,0.54,0.57,-60
+Parrotfish,Interactive 360,39,39,35,89.7,4,0,0.84,0.86,-11.1
+Rabbitfish,360 View,40,30,16,53.3,14,0,0.26,0.48,-88
+Rabbitfish,Pan,40,30,18,56.7,13,1,0.56,0.73,-78.6
+Rabbitfish,Interactive 360,40,30,23,76.7,7,0,0.85,0.93,-33.3
+Batfish,360 View,39,3,0,0,3,0,0,NA,-100
+Batfish,Pan,39,3,0,0,3,0,0,NA,-100
+Batfish,Interactive 360,39,3,0,0,3,0,0,NA,-100
+Butterflyfish,360 View,40,37,24,62.2,14,1,0.32,0.43,-75
+Butterflyfish,Pan,40,37,27,73,10,0,0.34,0.42,-69.2
+Butterflyfish,Interactive 360,40,37,24,64.9,13,0,0.37,0.51,-66.7
+Angelfish,360 View,40,13,5,30.8,9,1,0.43,0.38,-100
+Angelfish,Pan,40,13,5,30.8,9,1,0.48,0.46,-100
+Angelfish,Interactive 360,40,13,6,46.2,7,0,0.57,0.72,-100
+Fusilier,360 View,40,29,13,44.8,16,0,0.87,1.27,-100
+Fusilier,Pan,40,29,16,55.2,13,0,0.66,0.79,-88.9
+Fusilier,Interactive 360,40,29,16,51.7,14,1,0.96,1.2,-70.4
+Breams,360 View,40,22,9,31.8,15,2,0.4,1,-100
+Breams,Pan,40,22,10,40.9,13,1,0.21,0.43,-100
+Breams,Interactive 360,40,22,14,59.1,9,1,0.3,0.53,-73.2
+Cleaner wrasse,360 View,40,24,3,8.3,22,1,0.09,1.14,-100
+Cleaner wrasse,Pan,40,24,2,8.3,22,0,0.05,0.3,-100
+Cleaner wrasse,Interactive 360,40,24,4,12.5,21,1,0.09,0.4,-100
+Thicklip wrasse,360 View,40,20,7,20,16,3,0.34,1.14,-100
+Thicklip wrasse,Pan,40,20,9,30,14,3,0.54,1,-100
+Thicklip wrasse,Interactive 360,40,20,7,25,15,2,0.39,0.8,-100
+Red breast wrasse,360 View,39,23,7,30.4,16,0,0.31,0.63,-100
+Red breast wrasse,Pan,39,23,11,47.8,12,0,0.59,0.82,-100
+Red breast wrasse,Interactive 360,39,23,13,56.5,10,0,0.68,0.87,-66.7
+Slingjaw,360 View,40,16,8,43.8,9,1,0.7,1.14,-100
+Slingjaw,Pan,40,16,7,37.5,10,1,0.54,1.29,-100
+Slingjaw,Interactive 360,40,16,6,37.5,10,0,0.49,1,-100
+Sweetlips,360 View,40,7,0,0,7,0,0,NA,-100
+Sweetlips,Pan,40,7,0,0,7,0,0,NA,-100
+Sweetlips,Interactive 360,40,7,0,0,7,0,0,NA,-100
+Squirrelfish soldierfish,360 View,40,10,1,0,10,1,0.05,NA,-100
+Squirrelfish soldierfish,Pan,40,10,0,0,10,0,0,NA,-100
+Squirrelfish soldierfish,Interactive 360,40,10,0,0,10,0,0,NA,-100
+Triggerfish,360 View,40,2,0,0,2,0,0,NA,-100
+Triggerfish,Pan,40,2,0,0,2,0,0,NA,-100
+Triggerfish,Interactive 360,40,2,0,0,2,0,0,NA,-100
+Ray,360 View,40,2,1,50,1,0,0.5,0.67,-66.7
+Ray,Pan,40,2,0,0,2,0,0,NA,-100
+Ray,Interactive 360,40,2,1,50,1,0,0.5,0.67,-66.7
+Porcupine puffer,360 View,40,1,1,0,1,1,16,NA,-100
+Porcupine puffer,Pan,40,1,0,0,1,0,0,NA,-100
+Porcupine puffer,Interactive 360,40,1,0,0,1,0,0,NA,-100
+Snapper,360 View,39,20,8,40,12,0,0.3,0.45,-100
+Snapper,Pan,39,20,9,45,11,0,0.44,0.59,-100
+Snapper,Interactive 360,39,20,11,55,9,0,1.03,1.17,-76.1
+Eel,360 View,40,1,0,0,1,0,0,NA,-100
+Eel,Pan,40,1,0,0,1,0,0,NA,-100
+Eel,Interactive 360,40,1,0,0,1,0,0,NA,-100
+Trevally,360 View,40,17,12,58.8,7,2,0.65,0.92,-13.3
+Trevally,Pan,40,17,11,47.1,9,3,0.72,0.97,-100
+Trevally,Interactive 360,40,17,11,64.7,6,0,0.96,1.23,0
+Emperorfish,360 View,40,10,2,20,8,0,0.1,0.67,-100
+Emperorfish,Pan,40,10,2,10,9,1,0.1,0.67,-100
+Emperorfish,Interactive 360,40,10,2,20,8,0,0.1,0.5,-100
+Grouper,360 View,40,39,13,33.3,26,0,0.09,0.28,-100
+Grouper,Pan,40,39,29,71.8,11,1,0.26,0.33,-75
+Grouper,Interactive 360,40,39,31,79.5,8,0,0.3,0.37,-71.4
+Mackerels,360 View,40,0,1,NA,0,1,NA,NA,NA
+Mackerels,Pan,40,0,0,NA,0,0,NA,NA,NA
+Mackerels,Interactive 360,40,0,0,NA,0,0,NA,NA,NA
+Barracuda,360 View,40,2,2,0,2,2,0.55,NA,-100
+Barracuda,Pan,40,2,1,50,1,0,0.42,0.66,-67.2
+Barracuda,Interactive 360,40,2,1,50,1,0,0.46,0.72,-64
